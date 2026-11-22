@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Unknown Territory — Interactive Reading</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  :root{
+    --navy: #0C2340;
+    --navy-l: #143865;
+    --navy-d: #081629;
+    --navy-s: #D9E2F1;
+    --gold: #AE9142;
+    --gold-b: #D39F10;
+    --warm-w: #EFE9D9;
+    --paper: #FFFFFF;
+    --ink: #1A1A1A;
+    --ink-s: #3D3D3D;
+    --muted: #7A7A7A;
+    --sky: #EDF2F9;
+    --lt-gold: #F5EED2;
+    --red: #C0392B;
+    --red-s: #F8D7DA;
+    --teal: #0E6B6B;
+    --teal-s: #D0EDED;
+    --amber: #B45309;
+    --amber-s: #FEF3C7;
+    --story-size:19px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    font-family:'Calibri','Segoe UI',sans-serif;
+    color:var(--ink);
+  }
+
+  /* ---------- Header ---------- */
+  .chrome-header{
+    display:flex; align-items:center; gap:12px;
+    max-width:760px; margin:0 auto; padding:32px 24px 0 24px;
+  }
+  .monogram{
+    width:36px; height:36px; border-radius:50%;
+    border:1.5px solid var(--gold); background:var(--paper);
+    display:flex; align-items:center; justify-content:center;
+    font-family:Cambria,Georgia,serif; font-style:italic; font-weight:bold;
+    color:var(--gold); font-size:17px; flex-shrink:0;
+  }
+  .chrome-text .eyebrow{
+    font-family:Calibri,sans-serif; font-size:10px; font-weight:bold;
+    letter-spacing:3px; color:var(--navy); text-transform:uppercase;
+  }
+  .chrome-text .subline{
+    font-family:Calibri,sans-serif; font-size:10px; letter-spacing:1px;
+    color:var(--muted);
+  }
+
+  .titleblock{ max-width:760px; margin:0 auto; padding:22px 24px 18px 24px; border-bottom:2px solid var(--navy); }
+  .titleblock h1{
+    font-family:Cambria,Georgia,serif; color:var(--navy);
+    font-size:40px; margin:0 0 4px 0; font-weight:bold;
+  }
+  .titleblock h1 em{ color:var(--gold); font-style:italic; }
+  .titleblock p{
+    font-family:Cambria,Georgia,serif; font-style:italic; color:var(--ink-s);
+    font-size:16px; margin:0;
+  }
+
+  .howto{
+    max-width:760px; margin:16px auto 0 auto; padding:12px 18px;
+    background:var(--sky); border-left:4px solid var(--gold);
+    font-size:14px; color:var(--ink-s); font-family:Calibri,sans-serif;
+  }
+  .howto b{ color:var(--navy); }
+
+  /* ============================================================
+     BUTTONS
+     ============================================================ */
+  .btn {
+    font-family: Calibri,sans-serif; font-size: 0.86rem; font-weight: 700; letter-spacing: 0.02em;
+    padding: 0.65rem 1.3rem; border-radius: 5px; border: 1.5px solid transparent; cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease; display: inline-flex; align-items: center; gap: 0.4rem;
+  }
+  .btn--primary { background: var(--navy); color: var(--warm-w); }
+  .btn--primary:hover { background: var(--navy-l); }
+  a.btn { text-decoration: none; }
+
+  /* ---------- Part label ---------- */
+  .part-label{
+    max-width:760px; margin:22px auto 0 auto; padding:0 24px;
+    display:flex; align-items:baseline; gap:10px;
+  }
+  .part-label .part-num{
+    font-family:Cambria,Georgia,serif; font-style:italic; font-weight:bold;
+    color:var(--gold); font-size:15px; letter-spacing:1px; text-transform:uppercase;
+  }
+  .part-label .part-title{
+    font-family:Cambria,Georgia,serif; font-style:italic; color:var(--navy); font-size:19px;
+  }
+
+  /* ---------- Story ---------- */
+  .story{
+    max-width:760px; margin:0 auto; padding:18px 24px 130px 24px;
+    font-family:Cambria,Georgia,serif;
+    font-size:var(--story-size);
+    line-height:1.75;
+    color:var(--ink);
+  }
+  .story p{ margin:0 0 1.2em 0; }
+  .story .signature{ text-align:right; font-style:italic; color:var(--ink-s); margin-top:2em; }
+  .story.hidden{ display:none; }
+
+  /* ---------- Clickable vocabulary ---------- */
+  .voc{
+    position:relative;
+    z-index:1000;
+    cursor:pointer;
+    border-bottom:2px dotted var(--gold);
+    padding-bottom:1px;
+    transition:background .15s ease;
+  }
+  .voc:hover{ background:rgba(174,145,66,0.12); }
+  .voc.active{
+    position:relative;
+    z-index:1001;
+    background:var(--paper);
+    border-radius:3px;
+    box-shadow:0 0 0 6px var(--paper), 0 0 0 9999px rgba(8,22,41,0.72);
+    border-bottom:2px solid var(--gold-b);
+  }
+
+  /* ---------- Backdrop (click to close) ---------- */
+  .backdrop{
+    display:none;
+    position:fixed; inset:0;
+    z-index:999;
+  }
+  .backdrop.show{ display:block; }
+
+  /* ---------- Popover ---------- */
+  .popover{
+    display:none;
+    position:absolute;
+    z-index:1002;
+    width:320px;
+    max-width:88vw;
+    background:var(--navy);
+    border-radius:4px;
+    box-shadow:0 12px 32px rgba(0,0,0,0.35);
+    padding:18px 20px 16px 20px;
+    font-family:Calibri,sans-serif;
+  }
+  .popover.show{ display:block; }
+  .popover .pop-top{
+    display:flex; justify-content:space-between; align-items:flex-start; gap:8px;
+    margin-bottom:8px;
+  }
+  .popover .pop-label{
+    font-family:Consolas,monospace; font-size:9px; font-weight:bold;
+    letter-spacing:2px; color:var(--gold); text-transform:uppercase;
+  }
+  .popover .pop-level{
+    font-family:Calibri,sans-serif; font-size:9px; font-weight:bold;
+    letter-spacing:1px; color:var(--navy); background:var(--gold);
+    border-radius:20px; padding:2px 9px; white-space:nowrap;
+  }
+  .popover .pop-close{
+    background:none; border:none; color:var(--warm-w); opacity:.6;
+    font-size:16px; cursor:pointer; line-height:1; padding:0 0 0 8px;
+  }
+  .popover .pop-close:hover{ opacity:1; }
+  .popover .pop-word{
+    font-family:Cambria,Georgia,serif; font-style:italic; font-weight:bold;
+    color:var(--gold-b); font-size:22px; margin:0 0 8px 0;
+  }
+  .popover .pop-def{
+    font-family:Cambria,Georgia,serif; font-style:italic;
+    color:var(--warm-w); font-size:15px; line-height:1.5; margin:0 0 12px 0;
+  }
+  .popover .pop-ex-label{
+    font-family:Calibri,sans-serif; font-size:9px; font-weight:bold;
+    letter-spacing:2px; color:var(--gold); text-transform:uppercase;
+    border-top:1px solid rgba(239,233,217,0.2); padding-top:10px; margin-bottom:6px;
+  }
+  .popover .pop-ex{
+    font-family:Cambria,Georgia,serif; color:var(--warm-w); font-size:14px;
+    line-height:1.5; margin:0;
+  }
+
+  /* ---------- Floating font-size menu ---------- */
+  .font-menu{
+    position:fixed; bottom:96px; right:24px; z-index:1003;
+    display:flex; flex-direction:column; gap:8px;
+  }
+  .font-menu button{
+    width:44px; height:44px; border-radius:50%;
+    background:var(--navy); border:1.5px solid var(--gold);
+    color:var(--gold); font-family:Calibri,sans-serif; font-weight:bold;
+    font-size:15px; cursor:pointer; box-shadow:0 4px 12px rgba(0,0,0,0.25);
+    display:flex; align-items:center; justify-content:center;
+    transition:transform .12s ease, background .12s ease;
+  }
+  .font-menu button:hover{ background:var(--navy-d); transform:scale(1.06); }
+  .font-menu button:active{ transform:scale(0.96); }
+  .font-menu .reset-btn{ font-size:12px; }
+
+  /* ---------- Fixed bottom part-navigation ---------- */
+  .part-nav{
+    position:fixed; left:0; right:0; bottom:0; z-index:1003;
+    background:var(--navy);
+    border-top:2px solid var(--gold);
+    display:flex; overflow-x:auto;
+    box-shadow:0 -6px 18px rgba(0,0,0,0.2);
+    -webkit-overflow-scrolling:touch;
+  }
+  .part-nav::-webkit-scrollbar{ height:4px; }
+  .part-btn{
+    flex:1 0 auto;
+    min-width:88px;
+    background:none; border:none; cursor:pointer;
+    font-family:Calibri,sans-serif; font-size:11px; font-weight:bold; letter-spacing:1px;
+    color:var(--warm-w); opacity:0.55;
+    padding:12px 10px 10px 10px;
+    display:flex; flex-direction:column; align-items:center; gap:3px;
+    border-top:3px solid transparent;
+    transition:opacity .15s ease, border-color .15s ease, background .15s ease;
+    text-transform:uppercase;
+  }
+  .part-btn .p-roman{
+    font-family:Cambria,Georgia,serif; font-style:italic; font-weight:bold;
+    font-size:16px; color:var(--gold);
+  }
+  .part-btn:hover{ opacity:0.85; background:rgba(255,255,255,0.05); }
+  .part-btn.active{
+    opacity:1; border-top-color:var(--gold);
+    background:rgba(174,145,66,0.12);
+  }
+  .part-btn.active .p-roman{ color:var(--gold-b); }
+
+  @media (max-width:600px){
+    .titleblock h1{ font-size:30px; }
+    .story{ padding:14px 18px 140px 18px; }
+    .popover{ width:270px; }
+    .part-btn{ min-width:70px; font-size:9px; padding:10px 6px 8px 6px; }
+    .part-btn .p-roman{ font-size:14px; }
+    .font-menu{ bottom:96px; right:14px; }
+  }
+
+  /* ---------- Week 1 additions ---------- */
+  .part-btn .p-title{ font-size:9px; letter-spacing:.5px; text-transform:none; font-weight:normal; opacity:.9; }
+  .pic-slot{
+    border:2px dashed var(--gold); border-radius:4px; background:transparent;
+    padding:22px 18px; margin:6px 0 24px 0; text-align:center;
+    font-family:Calibri,sans-serif; font-size:14px; color:var(--ink-s); line-height:1.45;
+  }
+  .pic-slot b{ display:block; font-size:10px; letter-spacing:2px; color:var(--gold); text-transform:uppercase; margin-bottom:6px; }
+  .chapter-pic img{ width:100%; max-width:100%; height:auto; border-radius:4px; display:block; margin:6px 0 24px 0; }
+  .popover .pop-head{ display:flex; align-items:center; gap:10px; margin:0 0 8px 0; }
+  .popover .pop-head .pop-word{ margin:0; }
+  .pop-say{
+    flex-shrink:0; width:32px; height:32px; border-radius:50%;
+    background:transparent; border:1.5px solid var(--gold); color:var(--gold);
+    cursor:pointer; font-size:14px; line-height:1; display:flex; align-items:center; justify-content:center;
+  }
+  .pop-say:hover{ background:rgba(174,145,66,0.2); }
+  .pop-say:focus-visible, .part-btn:focus-visible, .font-menu button:focus-visible, .next-btn:focus-visible{ outline:2px solid var(--gold-b); outline-offset:2px; }
+  .popover .pop-note{
+    font-family:Calibri,sans-serif; font-size:13px; color:var(--warm-w);
+    background:rgba(174,145,66,0.18); border-left:3px solid var(--gold);
+    padding:6px 10px; margin:0 0 12px 0; border-radius:2px;
+  }
+  .popover .pop-pic{
+    border:1.5px dashed var(--gold); border-radius:3px; padding:10px 12px; margin:12px 0 0 0;
+    font-family:Calibri,sans-serif; font-size:12px; line-height:1.4; color:var(--warm-w); opacity:.85;
+  }
+  .popover .pop-pic b{ color:var(--gold); letter-spacing:1.5px; font-size:9px; text-transform:uppercase; display:block; margin-bottom:3px; }
+  .popover img.pop-img{ width:100%; height:auto; border-radius:3px; margin:12px 0 0 0; display:block; }
+  .chapter-end{ display:flex; justify-content:flex-end; margin-top:1.5em; }
+  .next-btn{ font-size:0.95rem; }
+  .theend{ text-align:center; font-style:italic; color:var(--gold); font-size:1.1em; margin-top:2em; }
+</style>
+</head>
+<body>
+  <div class="chrome-header">
+    <a href="#" onclick="history.back(); return false;" class="btn btn--primary" style="padding: 5px 10px;" aria-label="Go back">&#x2B05;</a>
+    <div class="monogram">A</div>
+    <div class="chrome-text">
+      <div class="eyebrow">Short Stories &mdash; Basic</div>
+      <div class="subline">Week 07 &nbsp;·&nbsp; Interactive Reading</div>
+    </div>
+  </div>
+  <div class="titleblock">
+    <h1>Unknown <em>Territory.</em></h1>
+    <p>Adapted from Olly Richards &nbsp;·&nbsp; <i>Short Stories in English for Beginners</i> &nbsp;·&nbsp; Story 6</p>
+  </div>
+  <div class="howto">
+    <b>How to use this page:</b> the story has 3 chapters. Use the buttons at the bottom of the screen to change chapters. Words with a dotted gold line are new vocabulary. Tap or click a word to see the meaning and an example. Tap &#128264; to hear the word. Use <b>A+</b> and <b>A&minus;</b> to change the text size. Some words are <b>review</b> words from Week 3. Can you remember the meaning before you tap?
+  </div>
+
+  <!-- ============================================================
+       CHAPTER 1
+  ============================================================ -->
+  <div class="story" id="story-1">
+    <div class="part-label"><span class="part-num">Chapter 1</span><span class="part-title">— New Lands.</span></div>
+    <!-- <div class="chapter-pic"><img src="./img/unknown-territory-chapter-1.jpg" alt="A small Viking town next to a lake, with wooden houses, snowy mountains behind it, and a young hunter walking home with meat on his back."></div> -->
+    <div class="pic-slot"><b>Picture</b>A small Viking town next to a lake, with wooden houses, snowy mountains behind it, and a young hunter walking home with meat on his back.</div>
+    <p>A long time ago, the Vikings lived in the north of Europe. Their land was cold and full of <span class="voc" data-term="mountain">mountains</span>, so it was hard to grow food. Because of this, the Vikings always wanted new <span class="voc" data-term="territory">territory</span>.</p>
+    <p>Thoric was a young Viking. He was about 20 years old, tall, and very strong. He lived with his parents and his sister in a small town called Asglor. His parents were <span class="voc" data-term="farmer">farmers</span>, and Thoric was a hunter. The family sold the <span class="voc" data-term="meat">meat</span> from his hunting, but they never had enough money.</p>
+    <p>Asglor was a small town between the mountains and a <span class="voc" data-term="lake">lake</span>. A <span class="voc" data-term="river">river</span> went from the lake to the sea. In summer, there was plenty of food. But in winter, there were no plants and very few animals. Last winter, there was a <span class="voc" data-term="food-shortage">food shortage</span>, and some people in the town died.</p>
+    <p>One afternoon, Thoric was walking home after hunting. He saw Niels, a famous <span class="voc" data-term="explorer">explorer</span>. Niels often went on <span class="voc" data-term="expedition">expeditions</span> far from Asglor to look for good land for farms. His father was a famous explorer too, but he died on an expedition years ago.</p>
+    <p>“Hi, Niels!” Thoric called. “Are you still in town?”</p>
+    <p>“Yes, for two more days,” Niels said.</p>
+    <p>“Where are you going next?”</p>
+    <p>“I don’t know yet. <span class="voc" data-term="chief">Chief</span> Eskol says it’s very far away.”</p>
+    <p>Chief Eskol was the leader of Asglor. He was a big man with very long hair and a deep, serious voice. He was very <span class="voc" data-term="strict">strict</span> and had many rules. But most people in town thought he was a good leader. Thoric <span class="voc" data-term="respect">respected</span> him a lot.</p>
+    <p>“Does the Chief have a new plan?” Thoric asked.</p>
+    <p>“Yes, but he hasn’t told us about it. He only says we must go farther than before.”</p>
+    <p>“That’s good news,” said Thoric. “I don’t want another hungry winter.”</p>
+    <p>“Me neither,” said Niels. “My family needs more than meat to eat.”</p>
+    <p>That night, Thoric couldn’t sleep. He kept thinking about the Chief’s plan. Where did he want to go? Why was it a secret?</p>
+    <p>Two days later, Thoric <span class="voc" data-term="go-hunting">went hunting</span> again. It was harder and harder to find animals. Winter was coming. On his way home, he saw Niels again. Niels was walking very fast.</p>
+    <p>“Thoric! Hurry!” Niels called. “Chief Eskol wants to have a meeting. Everyone in town must come.”</p>
+    <p>“Is he going to tell us his plan?”</p>
+    <p>“I think so! Take your meat home and come quickly!”</p>
+    <p>Thoric ran home with the meat. Then he went to the Great Hall. The Great Hall was a big <span class="voc" data-term="wooden">wooden</span> building with pictures of Viking <span class="voc" data-term="god">gods</span> on the walls. It was the Chief’s home, and it was also the place for important town meetings.</p>
+    <p>The whole town was there. Everyone was quiet. Chief Eskol stood up to speak. Finally, it was time to hear his plan.</p>
+    <div class="chapter-end"><button class="btn btn--primary next-btn" data-goto="2">Next: Chapter 2</button></div>
+  </div>
+  <!-- ============================================================
+       CHAPTER 2
+  ============================================================ -->
+  <div class="story hidden" id="story-2">
+    <div class="part-label"><span class="part-num">Chapter 2</span><span class="part-title">— Going West.</span></div>
+    <!-- <div class="chapter-pic"><img src="./img/unknown-territory-chapter-2.jpg" alt="Three long Viking ships with square sails on a gray, stormy sea. Men are rowing hard."></div> -->
+    <div class="pic-slot"><b>Picture</b>Three long Viking ships with square sails on a gray, stormy sea. Men are rowing hard.</div>
+    <p>Chief Eskol’s plan was big. He wanted to go past the mountains and the lake, follow the river to the sea, and then <span class="voc" data-term="sail">sail</span> west, as far west as possible. “There is new land in the west,” he said. “We will find it.”</p>
+    <p>Everyone was surprised, even Niels and Thoric. But they all agreed, and the work began. Niels was <span class="voc" data-term="in-charge">in charge of</span> building the <span class="voc" data-term="ship">ships</span>. The workers cut trees near the river, and the Chief visited often to check on them.</p>
+    <p>“When can we sail, Niels?” he asked one day. “We need to leave soon.”</p>
+    <p>“Maybe in a week, Chief. The wood is strong, and our builders are very good.”</p>
+    <p>That night, there was another meeting in the Great Hall. There was only space on the ships for 75 men. Most of the men who <span class="voc" data-term="raise-hand">raised their hands</span> were <span class="voc" data-term="warrior">warriors</span>. Thoric was not a warrior, but he raised his hand too.</p>
+    <p>“You don’t know what food you will find,” he told the Chief. “You need a good hunter. I can hunt anything.”</p>
+    <p>The Chief looked at him for a moment. “All right,” he said. “You can come.”</p>
+    <p>On the day of the trip, the families came to say goodbye. Chief Eskol’s <span class="voc" data-term="wife">wife</span> was going to lead the town while he was away. The Vikings asked their gods for help, and three ships sailed west.</p>
+    <p>For the first few weeks, everything went well. But after several more weeks, the men still saw only water. There were no <span class="voc" data-term="bird">birds</span> in the sky, and birds meant that land was close. Some men started to ask questions.</p>
+    <p>“Chief, are you sure there is land in the west?”</p>
+    <p>“I’m sure!” Eskol <span class="voc" data-term="shout">shouted</span> <span class="voc" data-term="angrily">angrily</span>. “Someone told me about it. He saw it with his own eyes!” He held up a small piece of cloth with <span class="voc" data-term="strange">strange</span> pictures on it. “Look! Someone made this. I have <span class="voc" data-term="evidence">evidence</span>!”</p>
+    <p>The men stopped talking and <span class="voc" data-term="row">rowed</span>. But they all had the same question: Who told the Chief about this land?</p>
+    <p>Later that day, a terrible <span class="voc" data-term="storm">storm</span> came. The wind was strong, and the sea was <span class="voc" data-term="rough">rough</span>. The men worked hard to keep the three ships together. When the storm finally ended, Chief Eskol looked at the sky and felt worried. The storm pushed the ships <span class="voc" data-term="off-course">off course</span>, and now he didn’t know exactly where they were. But he didn’t tell the men.</p>
+    <p>A few days later, Thoric woke up early and looked at the sky. He couldn’t believe his eyes. He ran to Niels.</p>
+    <p>“Niels! <span class="voc" data-term="wake-up">Wake up</span>! There are birds in the sky!”</p>
+    <p>Niels opened his eyes and looked up. “Birds! Land is close!”</p>
+    <p>They ran to wake the Chief. Eskol jumped up and shouted to all the ships, “Row, everyone! Row! Land is near!”</p>
+    <p>Soon they saw a long, beautiful <span class="voc" data-term="beach">beach</span> with trees and mountains behind it. The Vikings landed and made a fire. They had very little food left, so the Chief sent Thoric and Niels to hunt. The animals here were different, but the men were hungry, and the meat tasted fine.</p>
+    <p>That night, Eskol spoke to the men. “Now we must explore this land. If we can <span class="voc" data-term="raise-food">raise food</span> here, more Vikings can come.” One man asked, “Chief, where are we? Did the storm take us the wrong way?”</p>
+    <p>Eskol was <span class="voc" data-term="quiet">quiet</span> for a long time. Then he only said, “Tomorrow at <span class="voc" data-term="sunrise">sunrise</span>, we explore.”</p>
+    <div class="chapter-end"><button class="btn btn--primary next-btn" data-goto="3">Next: Chapter 3</button></div>
+  </div>
+  <!-- ============================================================
+       CHAPTER 3
+  ============================================================ -->
+  <div class="story hidden" id="story-3">
+    <div class="part-label"><span class="part-num">Chapter 3</span><span class="part-title">— The Decision.</span></div>
+    <!-- <div class="chapter-pic"><img src="./img/unknown-territory-chapter-3.jpg" alt="A group of Vikings with weapons coming out of a forest. Below a hill, there is a small village. One man walks toward it with his hands open."></div> -->
+    <div class="pic-slot"><b>Picture</b>A group of Vikings with weapons coming out of a forest. Below a hill, there is a small village. One man walks toward it with his hands open.</div>
+    <p>The next morning, Thoric went to talk to Chief Eskol. “Chief, on the trip, many men had <span class="voc" data-term="doubt">doubts</span>. But you said a man told you about this land. Who was he?”</p>
+    <p>Eskol looked around to see if Niels was nearby. Then he spoke quietly. “It was Niels’ father.”</p>
+    <p>Thoric was shocked. “But Niels’ father died in the mountains in the east. Everyone knows that!”</p>
+    <p>“No. That was a <span class="voc" data-term="lie">lie</span>,” said Eskol. “I sent him west on a <span class="voc" data-term="secret">secret</span> trip with 13 men. Most of them died. Only Niels’ father and two other men came back, and they were very sick from <span class="voc" data-term="exhaustion">exhaustion</span>. They died soon after. But before he died, Niels’ father told me about this land and gave me this cloth.”</p>
+    <p>“But why did you send them west? You didn’t know there was land here.”</p>
+    <p>“I <span class="voc" data-term="have-feeling">had a feeling</span>,” said the Chief.</p>
+    <p>“A feeling?” said Thoric. “Niels’ father died because of a feeling? If Niels finds out, he will never <span class="voc" data-term="forgive">forgive</span> you.”</p>
+    <p>Eskol held Thoric’s arm. “You can’t tell him. Niels is our best explorer, and we need him now. Do you understand?”</p>
+    <p>Thoric didn’t feel good about it, but he nodded.</p>
+    <p>Later that morning, the men picked up their <span class="voc" data-term="weapon">weapons</span> and walked into the forest with Niels in front. After many hours, they saw a small <span class="voc" data-term="village">village</span> below a hill. The houses, the clothes, and the <span class="voc" data-term="language">language</span> were all new to the Vikings. When the villagers saw the strangers, some ran away in fear. Chief Eskol walked slowly toward the village. He made friendly <span class="voc" data-term="gesture">gestures</span> with his hands. “We won’t hurt you,” he said calmly, again and again.</p>
+    <p>After a while, the village chief came out. He offered Eskol a drink and said one word in the Viking language: “Water.” The Vikings were <span class="voc" data-term="amazed">amazed</span>. How did he know their language?</p>
+    <p>The village chief explained. Years before, other Vikings came here, and he learned some of their language. His people tried to help those Vikings, but the Vikings didn’t listen. Some ate the wrong food, some died from <span class="voc" data-term="disease">disease</span>, and some were killed by wild animals. A few tried to sail home.</p>
+    <p>Eskol told his men the story. “The men who sailed home <span class="voc" data-term="make-it">made it to</span> Asglor,” he said. “I met them before they died. That’s how I knew about this land.” Then he continued, “The storm took us far off course, and I don’t know the way home. So we have a choice. We can stay here. These people will help us. They will give us food and teach us about this land. Or we can try to go home and <span class="voc" data-term="risk-life">risk our lives</span> at sea. I will stay. But each man must choose for himself. And from now on, I am not your chief. I am just a man.”</p>
+    <p>One man shouted, “I can’t leave my family forever!” Another said, “Our ships are badly <span class="voc" data-term="damaged">damaged</span>. Going home is too dangerous. I’m staying.”</p>
+    <p>A month later, one group sailed home in the best ships. The other group stayed. Eskol watched the ships go. “This was not my plan,” he said.</p>
+    <p>“No,” said Niels, “but this is a good place. We can explore new things here.” He smiled. “Don’t worry, Chief.”</p>
+    <p>The men laughed. They were ready to explore a new world, a land that people would later call North America.</p>
+    <p class="theend">The End</p>
+  </div>
+
+  <!-- Backdrop that closes popover on outside click -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Popover -->
+  <div class="popover" id="popover" role="dialog" aria-live="polite">
+    <div class="pop-top">
+      <div><div class="pop-label" id="pop-label">WORD / PHRASE</div></div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span class="pop-level" id="pop-level">noun</span>
+        <button class="pop-close" id="pop-close" aria-label="Close">&#10005;</button>
+      </div>
+    </div>
+    <div class="pop-head">
+      <p class="pop-word" id="pop-word">word</p>
+      <button class="pop-say" id="pop-say" aria-label="Listen to the word">&#128264;</button>
+    </div>
+    <p class="pop-def" id="pop-def">definition</p>
+    <p class="pop-note" id="pop-note"></p>
+    <div class="pop-ex-label">Example</div>
+    <p class="pop-ex" id="pop-ex">example</p>
+    <div id="pop-media"></div>
+  </div>
+
+  <!-- Floating font-size controls -->
+  <div class="font-menu">
+    <button id="font-inc" aria-label="Increase text size">A+</button>
+    <button id="font-reset" class="reset-btn" aria-label="Reset text size">&#8635;</button>
+    <button id="font-dec" aria-label="Decrease text size">A&minus;</button>
+  </div>
+
+  <!-- Fixed bottom chapter navigation -->
+  <div class="part-nav" id="partNav">
+    <button class="part-btn active" data-part="1"><span class="p-roman">1</span><span>Chapter 1</span><span class="p-title">New Lands</span></button>
+    <button class="part-btn" data-part="2"><span class="p-roman">2</span><span>Chapter 2</span><span class="p-title">Going West</span></button>
+    <button class="part-btn" data-part="3"><span class="p-roman">3</span><span>Chapter 3</span><span class="p-title">The Decision</span></button>
+  </div>
+
+<script>
+  /* ============================================================
+     GLOSSARY — one entry per vocabulary word.
+     review = this word was taught in an earlier week (label shows it)
+     type  = shown in the gold badge
+     note  = U.S. / U.K. note (empty = hidden)
+     pic   = picture description (shows a placeholder until img is set)
+     img   = paste an image URL here to show the picture instead
+  ============================================================ */
+  var GLOSSARY = {
+ "territory": {
+  "word": "territory",
+  "type": "noun",
+  "def": "land that belongs to a group or a country",
+  "example": "Puerto Rico and Guam are U.S. territories.",
+  "note": "",
+  "pic": "",
+  "img": ""
+ },
+ "mountain": {
+  "word": "mountain",
+  "type": "noun",
+  "def": "a very high hill",
+  "example": "The Rocky Mountains are in the western United States.",
+  "note": "",
+  "pic": "High, snowy mountains behind a cold blue lake.",
+  "img": ""
+ },
+ "go-hunting": {
+  "word": "go hunting",
+  "type": "expression",
+  "def": "go out to find animals and kill them for food (past: went hunting)",
+  "example": "Many people in Montana go hunting in the fall.",
+  "note": "",
+  "pic": "",
+  "img": ""
+ },
+ "explorer": {
+  "word": "explorer",
+  "type": "noun",
+  "def": "a person who travels to new places to learn about them",
+  "example": "Lewis and Clark were famous American explorers.",
+  "note": "",
+  "pic": "",
+  "img": ""
+ },
+ "expedition": {
+  "word": "expedition",
+  "type": "noun",
+  "def": "a long, difficult trip to a new place",
+  "example": "In 1969, an expedition went to the moon.",
+  "note": "",
+  "pic": "",
+  "img": ""
+ },
+ "chief": {
+  "word": "chief",
+  "type": "noun",
+  "def": "the leader of a group or a town",
+  "example": "The police chief talked to the news reporters.",
+  "note": "",
+  "pic": "",
+  "img": ""
+ },
+ "strict": {
+  "word": "strict",
+  "type": "adjective",
+  "def": "wanting people to follow the rules",
+  "example": "My teacher is very strict. We can’t use phones in class.",
+  "note": "",
+  "pic": "",
+  "img": ""
+ },
+ "respect": {
+  "word": "respect",
+  "type": "verb",
+  "def": "think that someone is good and important",
+  "example": "I respect my parents. They work very hard.",
+  "note": "",
+  "pic": "",
+  "img": ""
+ },
+ "lake": {
+  "word": "lake",
+  "type": "noun",
+  "def": "a big area of water with land all around it",
+  "example": "Lake Michigan is so big that it looks like the ocean.",
+  "note": "",
+  "pic": "",
+  "img": ""
+ },
+ "river": {
+  "word": "river",
+  "type": "noun",
+  "def": "water that moves across the land to the sea",
+  "example": "The Mississippi River goes to the Gulf of Mexico.",
+  "note": "",
+  "pic": "",
+  "img": ""
+ },
+ "food-shortage": {
+  "word": "food shortage",
+  "type": "noun",
+  "def": "a time when there is not enough food",
+  "example": "After the hurricane, there was a food shortage in the stores.",
+  "note": "",
+  "pic": "",
+  "img": ""
+ },
+ "farmer": {
+  "word": "farmer",
+  "type": "noun",
+  "def": "a person who grows food or keeps animals",
+  "example": "Farmers in California grow a lot of fruit.",
+  "note": "",
+  "pic": "",
+  "img": "",
+  "review": "Week 3"
+ },
+ "meat": {
+  "word": "meat",
+  "type": "noun",
+  "def": "food that comes from animals",
+  "example": "I don’t eat meat. I’m a vegetarian.",
+  "note": "",
+  "pic": "",
+  "img": ""
+ },
+ "wooden": {
+  "word": "wooden",
+  "type": "adjective",
+  "def": "made of wood (the hard part of a tree)",
+  "example": "We have a wooden table in our kitchen.",
+  "note": "",
+  "pic": "A long wooden Viking hall with a big door and carved pictures on the walls.",
+  "img": ""
+ },
+ "god": {
+  "word": "god",
+  "type": "noun",
+  "def": "a powerful spirit that people believe in and pray to",
+  "example": "In old Greek stories, Zeus is the king of the gods.",
+  "note": "",
+  "pic": "",
+  "img": ""
+ },
+ "sail": {
+  "word": "sail",
+  "type": "verb",
+  "def": "travel on water in a ship or boat",
+  "example": "On Saturday, we sailed around the bay in a small boat.",
+  "note": "",
+  "pic": "",
+  "img": ""
+ },
+ "ship": {
+  "word": "ship",
+  "type": "noun",
+  "def": "a big boat",
+  "example": "Big ships bring cars and phones to U.S. ports.",
+  "note": "",
+  "pic": "A long Viking ship with a big square sail and a dragon head at the front.",
+  "img": ""
+ },
+ "in-charge": {
+  "word": "be in charge of",
+  "type": "expression",
+  "def": "lead or control something",
+  "example": "Maria is in charge of the kitchen at the restaurant.",
+  "note": "",
+  "pic": "",
+  "img": ""
+ },
+ "raise-hand": {
+  "word": "raise your hand",
+  "type": "expression",
+  "def": "put your hand up to say “me!” or to ask a question",
+  "example": "In class, raise your hand when you want to speak.",
+  "note": "",
+  "pic": "",
+  "img": ""
+ },
+ "warrior": {
+  "word": "warrior",
+  "type": "noun",
+  "def": "a fighter or soldier, usually from long ago",
+  "example": "The samurai were famous warriors in Japan.",
+  "note": "",
+  "pic": "A Viking warrior with a round wooden shield and a helmet.",
+  "img": ""
+ },
+ "wife": {
+  "word": "wife",
+  "type": "noun",
+  "def": "the woman a man is married to",
+  "example": "My neighbor and his wife have two kids.",
+  "note": "",
+  "pic": "",
+  "img": ""
+ },
+ "bird": {
+  "word": "bird",
+  "type": "noun",
+  "def": "an animal with wings and feathers that can fly",
+  "example": "In the morning, I hear birds outside my window.",
+  "note": "",
+  "pic": "",
+  "img": ""
+ },
+ "angrily": {
+  "word": "angrily",
+  "type": "adverb",
+  "def": "in a very upset way (angry = adjective)",
+  "example": "The driver honked his horn angrily.",
+  "note": "",
+  "pic": "",
+  "img": ""
+ },
+ "shout": {
+  "word": "shout",
+  "type": "verb",
+  "def": "say something very loudly",
+  "example": "Please don’t shout! I can hear you.",
+  "note": "",
+  "pic": "",
+  "img": ""
+ },
+ "evidence": {
+  "word": "evidence",
+  "type": "noun",
+  "def": "something that shows that a thing is true",
+  "example": "The police found evidence: the thief’s phone.",
+  "note": "",
+  "pic": "",
+  "img": ""
+ },
+ "strange": {
+  "word": "strange",
+  "type": "adjective",
+  "def": "different and not normal",
+  "example": "I heard a strange noise in the kitchen last night.",
+  "note": "",
+  "pic": "",
+  "img": ""
+ },
+ "row": {
+  "word": "row",
+  "type": "verb",
+  "def": "move a boat with long wooden sticks (oars)",
+  "example": "We rowed a small boat across the lake in Central Park.",
+  "note": "",
+  "pic": "Men sitting on both sides of a long boat, pulling long wooden oars.",
+  "img": ""
+ },
+ "storm": {
+  "word": "storm",
+  "type": "noun",
+  "def": "very bad weather with strong wind and rain",
+  "example": "Florida has a lot of big storms in the summer.",
+  "note": "",
+  "pic": "",
+  "img": ""
+ },
+ "rough": {
+  "word": "rough",
+  "type": "adjective",
+  "def": "(the sea) with big waves; not calm",
+  "example": "The sea was rough, so they canceled the boat tour.",
+  "note": "",
+  "pic": "A small ship on a gray sea with very big waves.",
+  "img": ""
+ },
+ "off-course": {
+  "word": "off course",
+  "type": "expression",
+  "def": "going the wrong way; not in the planned direction",
+  "example": "Because of the bad weather, the plane went off course.",
+  "note": "",
+  "pic": "",
+  "img": ""
+ },
+ "wake-up": {
+  "word": "wake up",
+  "type": "phrasal verb",
+  "def": "stop sleeping (past: woke up)",
+  "example": "I wake up at 6:30 every morning.",
+  "note": "",
+  "pic": "",
+  "img": ""
+ },
+ "beach": {
+  "word": "beach",
+  "type": "noun",
+  "def": "the sand next to the sea",
+  "example": "Miami has beautiful beaches.",
+  "note": "",
+  "pic": "",
+  "img": ""
+ },
+ "raise-food": {
+  "word": "raise food",
+  "type": "expression",
+  "def": "grow plants and keep animals for food",
+  "example": "Many families in the countryside raise their own food.",
+  "note": "People also say grow food.",
+  "pic": "",
+  "img": ""
+ },
+ "quiet": {
+  "word": "quiet",
+  "type": "adjective",
+  "def": "not talking; with no noise",
+  "example": "Please be quiet. The baby is sleeping.",
+  "note": "",
+  "pic": "",
+  "img": ""
+ },
+ "sunrise": {
+  "word": "sunrise",
+  "type": "noun",
+  "def": "the time in the morning when the sun comes up",
+  "example": "We watched the sunrise on the beach.",
+  "note": "",
+  "pic": "",
+  "img": ""
+ },
+ "doubt": {
+  "word": "doubt",
+  "type": "noun",
+  "def": "a feeling that something may not be true or may not work",
+  "example": "I have doubts about this plan. It’s very expensive.",
+  "note": "",
+  "pic": "",
+  "img": ""
+ },
+ "lie": {
+  "word": "lie",
+  "type": "noun",
+  "def": "something you say that you know is not true",
+  "example": "That’s a lie! You didn’t do your homework.",
+  "note": "",
+  "pic": "",
+  "img": "",
+  "review": "Week 3"
+ },
+ "secret": {
+  "word": "secret",
+  "type": "adjective",
+  "def": "not known by other people",
+  "example": "We planned a secret birthday party for my mom.",
+  "note": "",
+  "pic": "",
+  "img": ""
+ },
+ "exhaustion": {
+  "word": "exhaustion",
+  "type": "noun",
+  "def": "the feeling of being extremely tired",
+  "example": "After the long flight, I felt total exhaustion.",
+  "note": "",
+  "pic": "",
+  "img": ""
+ },
+ "have-feeling": {
+  "word": "have a feeling",
+  "type": "expression",
+  "def": "think something is true, but with no facts",
+  "example": "I have a feeling it’s going to rain today.",
+  "note": "",
+  "pic": "",
+  "img": ""
+ },
+ "forgive": {
+  "word": "forgive",
+  "type": "verb",
+  "def": "stop being angry with someone",
+  "example": "I’m sorry I was late. Please forgive me.",
+  "note": "",
+  "pic": "",
+  "img": ""
+ },
+ "weapon": {
+  "word": "weapon",
+  "type": "noun",
+  "def": "a thing for fighting, like a sword or an ax",
+  "example": "You can’t bring weapons on an airplane.",
+  "note": "",
+  "pic": "",
+  "img": "",
+  "review": "Week 3"
+ },
+ "village": {
+  "word": "village",
+  "type": "noun",
+  "def": "a very small town",
+  "example": "My grandmother lives in a small village in the mountains.",
+  "note": "",
+  "pic": "A small village of simple houses below a green hill, with smoke from a fire.",
+  "img": ""
+ },
+ "gesture": {
+  "word": "gesture",
+  "type": "noun",
+  "def": "a movement of the hands or body that shows a meaning",
+  "example": "A thumbs-up is a gesture. It means “good!”",
+  "note": "",
+  "pic": "",
+  "img": ""
+ },
+ "language": {
+  "word": "language",
+  "type": "noun",
+  "def": "the words people use to speak and write",
+  "example": "I speak two languages: Spanish and English.",
+  "note": "",
+  "pic": "",
+  "img": ""
+ },
+ "amazed": {
+  "word": "amazed",
+  "type": "adjective",
+  "def": "very, very surprised",
+  "example": "I was amazed when I saw the Grand Canyon.",
+  "note": "",
+  "pic": "",
+  "img": ""
+ },
+ "disease": {
+  "word": "disease",
+  "type": "noun",
+  "def": "an illness",
+  "example": "Doctors work hard to stop diseases.",
+  "note": "",
+  "pic": "",
+  "img": ""
+ },
+ "make-it": {
+  "word": "make it (to)",
+  "type": "expression",
+  "def": "arrive at a place after a difficult trip (past: made it)",
+  "example": "We made it to the airport just in time!",
+  "note": "Very common in everyday American English.",
+  "pic": "",
+  "img": ""
+ },
+ "risk-life": {
+  "word": "risk your life",
+  "type": "expression",
+  "def": "do something that could kill you",
+  "example": "Firefighters risk their lives to help people.",
+  "note": "",
+  "pic": "",
+  "img": ""
+ },
+ "damaged": {
+  "word": "damaged",
+  "type": "adjective",
+  "def": "broken or hurt",
+  "example": "My phone fell, and now the screen is damaged.",
+  "note": "",
+  "pic": "",
+  "img": ""
+ }
+};
+
+  var activeSpan = null;
+
+  function positionPopover(span, pop){
+    var rect = span.getBoundingClientRect();
+    var scrollY = window.scrollY || document.documentElement.scrollTop;
+    var scrollX = window.scrollX || document.documentElement.scrollLeft;
+    var popWidth = pop.offsetWidth, popHeight = pop.offsetHeight;
+    var top = rect.bottom + scrollY + 14;
+    var left = rect.left + scrollX + (rect.width/2) - (popWidth/2);
+    var maxLeft = document.documentElement.clientWidth - popWidth - 12;
+    if(left > maxLeft) left = maxLeft;
+    if(left < 12) left = 12;
+    var viewportBottom = scrollY + window.innerHeight;
+    if(top + popHeight > viewportBottom - 96){
+      top = rect.top + scrollY - popHeight - 14;
+      if(top < scrollY + 8) top = scrollY + 8;
+    }
+    pop.style.top = top + "px";
+    pop.style.left = left + "px";
+  }
+
+  function openPopover(span){
+    var data = GLOSSARY[span.getAttribute("data-term")];
+    if(!data) return;
+    if(activeSpan) activeSpan.classList.remove("active");
+    activeSpan = span;
+    span.classList.add("active");
+
+    document.getElementById("pop-word").textContent = data.word;
+    document.getElementById("pop-def").textContent = data.def;
+    document.getElementById("pop-ex").textContent = data.example;
+    document.getElementById("pop-level").textContent = data.type;
+    document.getElementById("pop-label").textContent = data.review ? "REVIEW · FROM " + data.review.toUpperCase() : "WORD / PHRASE";
+    var note = document.getElementById("pop-note");
+    note.textContent = data.note ? "\uD83C\uDDFA\uD83C\uDDF8 " + data.note : "";
+    note.style.display = data.note ? "block" : "none";
+
+    var media = document.getElementById("pop-media");
+    media.innerHTML = "";
+    if(data.img){
+      var im = document.createElement("img");
+      im.className = "pop-img"; im.src = data.img; im.alt = data.pic || data.word;
+      im.onload = function(){ positionPopover(span, document.getElementById("popover")); };
+      media.appendChild(im);
+    } else if(data.pic){
+      var box = document.createElement("div");
+      box.className = "pop-pic";
+      var b = document.createElement("b"); b.textContent = "Picture";
+      box.appendChild(b); box.appendChild(document.createTextNode(data.pic));
+      media.appendChild(box);
+    }
+
+    var pop = document.getElementById("popover");
+    pop.classList.add("show");
+    document.getElementById("backdrop").classList.add("show");
+    positionPopover(span, pop);
+  }
+
+  function closePopover(){
+    if(activeSpan) activeSpan.classList.remove("active");
+    activeSpan = null;
+    document.getElementById("popover").classList.remove("show");
+    document.getElementById("backdrop").classList.remove("show");
+    if(window.speechSynthesis) window.speechSynthesis.cancel();
+  }
+
+  function bindVocab(){
+    document.querySelectorAll(".voc").forEach(function(span){
+      if(span.dataset.bound) return;
+      span.dataset.bound = "1";
+      span.setAttribute("tabindex","0");
+      span.setAttribute("role","button");
+      span.addEventListener("click", function(e){
+        e.stopPropagation();
+        if(activeSpan === span){ closePopover(); return; }
+        openPopover(span);
+      });
+      span.addEventListener("keydown", function(e){
+        if(e.key === "Enter" || e.key === " "){ e.preventDefault(); span.click(); }
+      });
+    });
+  }
+  bindVocab();
+
+  /* ---------- Listen (browser text-to-speech) ---------- */
+  document.getElementById("pop-say").addEventListener("click", function(e){
+    e.stopPropagation();
+    if(!activeSpan || !window.speechSynthesis) return;
+    var data = GLOSSARY[activeSpan.getAttribute("data-term")];
+    var text = data.word.replace(/\(.*?\)/g, "").replace("/", " or ");
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = (data.type.indexOf("Spanish") > -1) ? "es-ES" : "en-US";
+    u.rate = 0.85;
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(u);
+  });
+
+  document.getElementById("backdrop").addEventListener("click", closePopover);
+  document.getElementById("pop-close").addEventListener("click", closePopover);
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") closePopover(); });
+  window.addEventListener("resize", function(){ if(activeSpan) positionPopover(activeSpan, document.getElementById("popover")); });
+  window.addEventListener("scroll", function(){ if(activeSpan) positionPopover(activeSpan, document.getElementById("popover")); }, true);
+
+  /* ---------- Font size controls ---------- */
+  var BASE_SIZE = 19, MIN_SIZE = 14, MAX_SIZE = 30, STEP = 2;
+  var currentSize = BASE_SIZE;
+  function applySize(){
+    document.documentElement.style.setProperty("--story-size", currentSize + "px");
+    if(activeSpan) positionPopover(activeSpan, document.getElementById("popover"));
+  }
+  document.getElementById("font-inc").addEventListener("click", function(){ currentSize = Math.min(MAX_SIZE, currentSize + STEP); applySize(); });
+  document.getElementById("font-dec").addEventListener("click", function(){ currentSize = Math.max(MIN_SIZE, currentSize - STEP); applySize(); });
+  document.getElementById("font-reset").addEventListener("click", function(){ currentSize = BASE_SIZE; applySize(); });
+
+  /* ---------- Chapter navigation ---------- */
+  var TOTAL = 3;
+  function showPart(n){
+    for(var i=1;i<=TOTAL;i++){
+      var el = document.getElementById("story-"+i);
+      if(el) el.classList.toggle("hidden", i !== n);
+    }
+    document.querySelectorAll(".part-btn").forEach(function(btn){
+      btn.classList.toggle("active", parseInt(btn.getAttribute("data-part"),10) === n);
+    });
+    closePopover();
+    window.scrollTo({top:0, behavior:"instant"});
+    bindVocab();
+  }
+  document.querySelectorAll(".part-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){ showPart(parseInt(btn.getAttribute("data-part"),10)); });
+  });
+  document.querySelectorAll(".next-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){ showPart(parseInt(btn.getAttribute("data-goto"),10)); });
+  });
+</script>
+
+</body>
+</html>

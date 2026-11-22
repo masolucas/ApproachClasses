@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fee Leak + Rule of 72 · Personal Finance Week 8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0C2340; --navy2:#143865; --navy3:#1C4F8F;
+  --gold:#AE9142; --goldb:#D39F10; --golddk:#8C7535;
+  --warm:#EFE9D9; --sky:#EDF2F9; --sky2:#E1E8F2; --sky3:#C1CDDD;
+  --ink:#1A1A1A; --ink2:#3D3D3D; --muted:#636363;
+  --teal:#0E6B6B; --amber:#B45309; --red:#C0392B; --green:#26890C;
+  --paper:#FFFFFF;
+  --serif:Cambria,"Cambria Math",Georgia,"Times New Roman",serif;
+  --sans:"Montserrat","Segoe UI",Calibri,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--navy);line-height:1.15;margin:0}
+h2{font-size:1.65rem}
+h3{font-size:1.2rem}
+p{margin:.4em 0}
+a{color:var(--navy3)}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--goldb);outline-offset:2px}
+
+/* Header band */
+.top{background:var(--navy);color:var(--warm);border-bottom:4px solid var(--gold)}
+.top-in{display:flex;align-items:center;gap:16px;padding-top:18px;padding-bottom:18px}
+.mono{flex:0 0 auto;width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-weight:700;font-size:24px;color:var(--gold)}
+.course{margin:0;font-size:.8rem;letter-spacing:.06em;color:var(--gold);font-weight:600}
+.top h1{color:var(--warm);font-size:clamp(1.6rem,3.5vw,2.3rem)}
+.top h1 em{color:var(--gold)}
+.top .lede{margin:2px 0 0;font-size:.95rem;color:var(--warm);opacity:.92}
+
+main.wrap{padding-top:28px;padding-bottom:40px}
+.panel{background:var(--sky);border-radius:14px;padding:20px 22px}
+.hint{color:var(--muted);font-size:.9rem}
+.small{font-size:.88rem}
+
+.btn{appearance:none;border:2px solid var(--navy);background:var(--navy);color:#fff;border-radius:999px;padding:10px 20px;font-weight:600;cursor:pointer;transition:background .15s,color .15s}
+.btn:hover{background:var(--navy2);border-color:var(--navy2)}
+.btn.ghost{background:transparent;color:var(--navy)}
+.btn.ghost:hover{background:var(--sky2)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.btn.gold:hover{background:var(--goldb);border-color:var(--goldb)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.tab{border:2px solid var(--sky3);background:#fff;color:var(--navy);border-radius:999px;padding:8px 18px;cursor:pointer;font-weight:600}
+.tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+
+label{font-weight:600;color:var(--navy);font-size:.92rem}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;border:2px solid var(--sky3);border-radius:10px;padding:9px 11px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--navy3);outline:none}
+input[type=range]{width:100%;accent-color:var(--navy)}
+
+.frames{border-left:4px solid var(--gold);padding:6px 0 6px 14px;margin:12px 0}
+.frames p{font-family:var(--serif);font-style:italic;color:var(--ink2);margin:.2em 0}
+
+.site-foot{border-top:1px solid var(--sky3);padding:16px 0 28px;color:var(--muted);font-size:.8rem}
+.site-foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.view{display:none}.view.on{display:block}
+.predict{border:2px solid var(--gold);border-radius:16px;padding:20px 22px;margin-bottom:22px}
+.predict h2 em{color:var(--gold)}
+.predict .row{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-top:12px}
+.predict .row>div{flex:1 1 200px}
+.inputs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.results{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:20px 0}
+.res{border:2px solid var(--sky3);border-radius:12px;padding:14px}
+.res .v{font-family:var(--serif);font-size:2rem;line-height:1.1}
+.res.a .v{color:var(--teal)} .res.b .v{color:var(--navy)} .res.leak{border-color:var(--red)} .res.leak .v{color:var(--red)}
+.res .l{font-size:.85rem;color:var(--muted)}
+.locked{filter:blur(7px);pointer-events:none;user-select:none}
+.compare{margin-top:6px;font-weight:600}
+svg text{font-family:var(--sans)}
+.ladder{display:flex;align-items:flex-end;gap:10px;height:240px;margin-top:18px;border-bottom:2px solid var(--navy);padding-bottom:0}
+.rung{flex:1;background:var(--navy);border-radius:8px 8px 0 0;color:#fff;font-size:.78rem;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;padding-top:6px;min-width:0;transition:height .3s}
+.rung:nth-child(even){background:var(--navy3)}
+.rung:first-child{background:var(--gold);color:var(--navy)}
+.years{display:flex;gap:10px;margin-top:4px}.years span{flex:1;text-align:center;font-size:.78rem;color:var(--muted)}
+.big72{font-family:var(--serif);font-size:clamp(2rem,6vw,3.4rem);color:var(--navy);line-height:1.1}
+.big72 em{color:var(--gold)}
+.practice{display:grid;gap:12px;margin-top:10px}
+.pq{display:grid;grid-template-columns:1fr 130px auto;gap:10px;align-items:center;border:2px solid var(--sky3);border-radius:12px;padding:10px 14px}
+.pq .msg{grid-column:1/-1;font-size:.9rem;display:none}
+.pq .msg.ok{display:block;color:var(--green)} .pq .msg.no{display:block;color:var(--red)}
+@media (max-width:760px){.inputs,.results{grid-template-columns:1fr 1fr}.pq{grid-template-columns:1fr 100px}.pq .btn{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <span class="mono" aria-hidden="true">A</span>
+  <div><p class="course">Personal Finance · Week 8</p>
+  <h1>Fee Leak <em>+</em> Rule of 72</h1>
+  <p class="lede">See how a small fee grows into a big cost, and how fast money doubles.</p></div>
+</div></header>
+
+<main class="wrap">
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-v="fee">The fee leak</button>
+    <button class="tab" role="tab" aria-selected="false" data-v="r72">The Rule of 72</button>
+  </div>
+
+  <section class="view on" id="v-fee">
+    <div class="predict" id="predictBox">
+      <h2>First, <em>predict.</em></h2>
+      <p>Two funds earn the same 8% a year. Fund A is an index fund with a 0.14% fee. Fund B is an actively managed mutual fund with a 1% fee. You invest $10,000 and add $200 every month for 30 years. How much more will you have with Fund A?</p>
+      <div class="row">
+        <div><label for="guess">My prediction ($)</label><input type="number" id="guess" min="0" step="100" placeholder="e.g. 5000"></div>
+        <button class="btn gold" id="reveal">Show the answer</button>
+      </div>
+      <p class="compare" id="compare" aria-live="polite"></p>
+    </div>
+
+    <div id="calc" class="locked" aria-hidden="true">
+      <div class="inputs">
+        <div><label for="p">Start with ($)</label><input type="number" id="p" value="10000" min="0" step="500"></div>
+        <div><label for="m">Add every month ($)</label><input type="number" id="m" value="200" min="0" step="25"></div>
+        <div><label for="y">Years</label><input type="number" id="y" value="30" min="1" max="50"></div>
+        <div><label for="r">Return before fees (%)</label><input type="number" id="r" value="8" min="0" max="15" step="0.5"></div>
+        <div><label for="fa">Fund A fee (%)</label><input type="number" id="fa" value="0.14" min="0" max="3" step="0.01"></div>
+        <div><label for="fb">Fund B fee (%)</label><input type="number" id="fb" value="1" min="0" max="3" step="0.05"></div>
+      </div>
+      <div class="results">
+        <div class="res a"><div class="v" id="ra"></div><div class="l">Fund A (index, low fee)</div></div>
+        <div class="res b"><div class="v" id="rb"></div><div class="l">Fund B (active, high fee)</div></div>
+        <div class="res leak"><div class="v" id="rl"></div><div class="l">the fee leak: money lost to fees</div></div>
+      </div>
+      <div class="panel"><svg id="chart" viewBox="0 0 900 320" width="100%" role="img" aria-label="Growth of Fund A and Fund B over time"></svg></div>
+      <p class="hint small">Monthly compounding. The fee is taken from the yearly return. Illustration only, not a prediction.</p>
+    </div>
+  </section>
+
+  <section class="view" id="v-r72">
+    <div class="grid" style="display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start">
+      <div>
+        <p class="big72">72 ÷ return rate = <em>years to double</em></p>
+        <div class="ctrl" style="margin-top:20px">
+          <label for="rate">Return rate: <span id="rateO"></span></label>
+          <input type="range" id="rate" min="1" max="12" step="0.5" value="8">
+        </div>
+        <p style="font-size:1.1rem">At <b id="rr"></b>, money doubles about every <b id="yy"></b> years.</p>
+        <p class="hint">Watch what a 1% fee does: 8% becomes 7%, and doubling takes 10.3 years instead of 9.</p>
+      </div>
+      <div class="panel">
+        <h3>$5,000 over 40 years</h3>
+        <div class="ladder" id="ladder"></div>
+        <div class="years" id="years"></div>
+      </div>
+    </div>
+
+    <h2 style="margin-top:30px">Practice</h2>
+    <div class="practice">
+      <div class="pq" data-a="12"><span>An index fund returns 6% a year. How many years to double?</span><input type="number" step="0.1" aria-label="answer 1"><button class="btn ghost">Check</button><span class="msg"></span></div>
+      <div class="pq" data-a="8"><span>A fund returns 9% a year. How many years to double?</span><input type="number" step="0.1" aria-label="answer 2"><button class="btn ghost">Check</button><span class="msg"></span></div>
+      <div class="pq" data-a="7.2"><span>You want to double your money in 10 years. What return rate do you need (%)?</span><input type="number" step="0.1" aria-label="answer 3"><button class="btn ghost">Check</button><span class="msg"></span></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot"><div class="wrap"><span>Copyright © 2026 Approach International Student Center, Inc. - Revised on November 22, 2026</span><span>Source: Sethi, <i>I Will Teach You to Be Rich</i>, Ch. 7. General financial education, not personal advice.</span></div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+function series(P,m,y,r){const i=r/12;let v=P;const out=[P];for(let k=1;k<=y*12;k++){v=v*(1+i)+m;if(k%12===0)out.push(v);}return out;}
+function calc(){
+  const P=+$('p').value||0,m=+$('m').value||0,y=Math.max(1,Math.min(50,+$('y').value||1)),r=(+$('r').value||0)/100;
+  const A=series(P,m,y,r-(+$('fa').value||0)/100),B=series(P,m,y,r-(+$('fb').value||0)/100);
+  const a=A[A.length-1],b=B[B.length-1];
+  $('ra').textContent=fmt(a);$('rb').textContent=fmt(b);$('rl').textContent=fmt(a-b);
+  draw(A,B,y);return a-b;
+}
+function draw(A,B,y){
+  const W=900,H=320,L=80,Rm=80,T=20,Bm=40,max=Math.max(...A)*1.05;
+  const x=k=>L+(W-L-Rm)*k/y,yy=v=>T+(H-T-Bm)*(1-v/max);
+  let g='';
+  for(let t=0;t<=4;t++){const v=max*t/4;g+='<line x1="'+L+'" x2="'+(W-Rm)+'" y1="'+yy(v)+'" y2="'+yy(v)+'" stroke="#C1CDDD"/><text x="'+(L-8)+'" y="'+(yy(v)+4)+'" text-anchor="end" font-size="12" fill="#636363">$'+Math.round(v/1000)+'k</text>';}
+  const step=y<=10?1:y<=30?5:10;
+  for(let k=0;k<=y;k+=step)g+='<text x="'+x(k)+'" y="'+(H-14)+'" text-anchor="middle" font-size="12" fill="#636363">'+k+'y</text>';
+  const path=S=>S.map((v,k)=>(k?'L':'M')+x(k).toFixed(1)+' '+yy(v).toFixed(1)).join(' ');
+  const area=path(A)+' L'+x(y)+' '+yy(B[y])+' '+B.slice().reverse().map((v,k)=>'L'+x(y-k).toFixed(1)+' '+yy(v).toFixed(1)).join(' ')+' Z';
+  g+='<path d="'+area+'" fill="#C0392B" opacity=".14"/>';
+  g+='<path d="'+path(B)+'" fill="none" stroke="#0C2340" stroke-width="3"/>';
+  g+='<path d="'+path(A)+'" fill="none" stroke="#0E6B6B" stroke-width="3"/>';
+  const ya=yy(A[y]),yb=Math.max(yy(B[y]),ya+18);
+  g+='<text x="'+(x(y)+8)+'" y="'+(ya+4)+'" font-size="13" font-weight="700" fill="#0E6B6B">Fund A</text>';
+  g+='<text x="'+(x(y)+8)+'" y="'+(yb+4)+'" font-size="13" font-weight="700" fill="#0C2340">Fund B</text>';
+  $('chart').innerHTML=g;
+}
+$('reveal').addEventListener('click',()=>{
+  const leak=calc(),gv=+$('guess').value;
+  $('calc').classList.remove('locked');$('calc').removeAttribute('aria-hidden');
+  $('compare').textContent=($('guess').value===''?'You didn\'t make a prediction. ':'You predicted '+fmt(gv)+'. ')+'The real difference is '+fmt(leak)+'. '+(gv&&gv<leak*0.5?'Most people guess much too low. Small fees grow over time.':'');
+  $('reveal').disabled=true;
+});
+['p','m','y','r','fa','fb'].forEach(id=>$(id).addEventListener('input',()=>{if(!$('calc').classList.contains('locked'))calc();}));
+calc();
+
+function r72(){
+  const r=+$('rate').value,d=72/r;
+  $('rateO').textContent=r+'%';$('rr').textContent=r+'%';$('yy').textContent=d.toFixed(1);
+  const n=Math.max(1,Math.floor(40/d));const shown=Math.min(n,8);
+  let h='',yrs='',max=5000*Math.pow(2,shown);
+  for(let k=0;k<=shown;k++){const v=5000*Math.pow(2,k);h+='<div class="rung" style="height:'+Math.max(9,v/max*100)+'%">'+(v>=1e6?'$'+(v/1e6).toFixed(1)+'M':'$'+Math.round(v/1000)+'k')+'</div>';yrs+='<span>'+(k*d).toFixed(0)+'y</span>';}
+  $('ladder').innerHTML=h;$('years').innerHTML=yrs;
+}
+$('rate').addEventListener('input',r72);r72();
+
+document.querySelectorAll('.pq').forEach(q=>{
+  q.querySelector('button').addEventListener('click',()=>{
+    const a=+q.dataset.a,v=parseFloat(q.querySelector('input').value),msg=q.querySelector('.msg');
+    const ok=Math.abs(v-a)<=0.15;
+    msg.className='msg '+(ok?'ok':'no');
+    msg.textContent=ok?'Correct! 72 ÷ '+(a===7.2?'10':(72/a))+' = '+a+'.':'Not yet. Divide 72 by the number you know.';
+  });
+});
+
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t.dataset.v));
+}));
+</script>
+</body>
+</html>

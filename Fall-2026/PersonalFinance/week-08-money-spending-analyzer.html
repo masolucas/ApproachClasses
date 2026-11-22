@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Money Spending Analyzer · A6 · Personal Finance Week 8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0C2340; --navy2:#143865; --navy3:#1C4F8F;
+  --gold:#AE9142; --goldb:#D39F10; --golddk:#8C7535;
+  --warm:#EFE9D9; --sky:#EDF2F9; --sky2:#E1E8F2; --sky3:#C1CDDD;
+  --ink:#1A1A1A; --ink2:#3D3D3D; --muted:#636363;
+  --teal:#0E6B6B; --amber:#B45309; --red:#C0392B; --green:#26890C;
+  --paper:#FFFFFF;
+  --serif:Cambria,"Cambria Math",Georgia,"Times New Roman",serif;
+  --sans:"Montserrat","Segoe UI",Calibri,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--navy);line-height:1.15;margin:0}
+h2{font-size:1.65rem}
+h3{font-size:1.2rem}
+p{margin:.4em 0}
+a{color:var(--navy3)}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--goldb);outline-offset:2px}
+
+/* Header band */
+.top{background:var(--navy);color:var(--warm);border-bottom:4px solid var(--gold)}
+.top-in{display:flex;align-items:center;gap:16px;padding-top:18px;padding-bottom:18px}
+.mono{flex:0 0 auto;width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-weight:700;font-size:24px;color:var(--gold)}
+.course{margin:0;font-size:.8rem;letter-spacing:.06em;color:var(--gold);font-weight:600}
+.top h1{color:var(--warm);font-size:clamp(1.6rem,3.5vw,2.3rem)}
+.top h1 em{color:var(--gold)}
+.top .lede{margin:2px 0 0;font-size:.95rem;color:var(--warm);opacity:.92}
+
+main.wrap{padding-top:28px;padding-bottom:40px}
+.panel{background:var(--sky);border-radius:14px;padding:20px 22px}
+.hint{color:var(--muted);font-size:.9rem}
+.small{font-size:.88rem}
+
+.btn{appearance:none;border:2px solid var(--navy);background:var(--navy);color:#fff;border-radius:999px;padding:10px 20px;font-weight:600;cursor:pointer;transition:background .15s,color .15s}
+.btn:hover{background:var(--navy2);border-color:var(--navy2)}
+.btn.ghost{background:transparent;color:var(--navy)}
+.btn.ghost:hover{background:var(--sky2)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.btn.gold:hover{background:var(--goldb);border-color:var(--goldb)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.tab{border:2px solid var(--sky3);background:#fff;color:var(--navy);border-radius:999px;padding:8px 18px;cursor:pointer;font-weight:600}
+.tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+
+label{font-weight:600;color:var(--navy);font-size:.92rem}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;border:2px solid var(--sky3);border-radius:10px;padding:9px 11px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--navy3);outline:none}
+input[type=range]{width:100%;accent-color:var(--navy)}
+
+.frames{border-left:4px solid var(--gold);padding:6px 0 6px 14px;margin:12px 0}
+.frames p{font-family:var(--serif);font-style:italic;color:var(--ink2);margin:.2em 0}
+
+.site-foot{border-top:1px solid var(--sky3);padding:16px 0 28px;color:var(--muted);font-size:.8rem}
+.site-foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.step{display:grid;grid-template-columns:52px 1fr;gap:18px;padding:26px 0;border-bottom:1px solid var(--sky3)}
+.step:last-of-type{border-bottom:0}
+.sn{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);color:var(--gold);font-family:var(--serif);font-size:1.35rem;display:grid;place-items:center}
+.step h2{margin-bottom:6px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:12px}
+.mode{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.mode label{display:flex;gap:8px;align-items:center;border:2px solid var(--sky3);border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:600}
+.mode input{accent-color:var(--navy)}
+.mode label:has(input:checked){border-color:var(--navy);background:var(--sky)}
+.addform{display:grid;grid-template-columns:2fr 1fr 1.4fr auto;gap:10px;align-items:end;margin-top:12px}
+table.ex{width:100%;border-collapse:collapse;margin-top:16px;font-size:.95rem}
+table.ex th{text-align:left;font-size:.8rem;color:var(--muted);font-weight:600;padding:6px 8px;border-bottom:2px solid var(--navy)}
+table.ex td{padding:6px 8px;border-bottom:1px solid var(--sky2);vertical-align:middle}
+table.ex td.amt{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.ex select{padding:5px 8px}
+table.ex tr.cut td{background:#FFF8E6}
+.del{border:0;background:none;color:var(--red);cursor:pointer;font-size:1.1rem;padding:4px 8px;border-radius:6px}
+.del:hover{background:#FCF0EF}
+.cutbox{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.cutbox input[type=checkbox]{width:18px;height:18px;accent-color:var(--gold)}
+.cutbox input[type=number]{width:90px;padding:4px 6px}
+.empty{border:2px dashed var(--sky3);border-radius:12px;padding:18px;text-align:center;color:var(--muted);margin-top:14px}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.cat{border:1px solid var(--sky3);border-radius:999px;padding:3px 10px;font-size:.82rem;background:#fff}
+.addcat{display:flex;gap:6px;align-items:center}
+.addcat input{width:170px;padding:5px 8px}
+.bars{display:grid;gap:8px;margin-top:14px}
+.bar{display:grid;grid-template-columns:150px 1fr 140px;gap:10px;align-items:center}
+.bar .track{background:var(--sky2);border-radius:6px;height:22px;overflow:hidden}
+.bar .fill{background:var(--navy);height:100%;border-radius:6px}
+.bar:first-child .fill{background:var(--gold)}
+.bar .n{text-align:right;font-variant-numeric:tabular-nums;font-size:.9rem}
+.total{font-family:var(--serif);font-size:2.4rem;color:var(--navy);line-height:1}
+.total small{font-family:var(--sans);font-size:.9rem;color:var(--muted)}
+.savebig{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.sv{border:2px solid var(--gold);border-radius:12px;padding:12px 14px}
+.sv .v{font-family:var(--serif);font-size:1.8rem;color:var(--navy)}
+.sv .l{font-size:.82rem;color:var(--muted)}
+.prompt{margin-top:16px}
+.prompt textarea{min-height:120px;resize:vertical;line-height:1.5}
+.wc{font-size:.8rem;color:var(--muted);text-align:right}
+.wc.good{color:var(--green)}
+.final{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.fname{font-family:Consolas,monospace;background:var(--sky);padding:3px 8px;border-radius:6px;color:var(--navy)}
+dialog{border:2px solid var(--navy);border-radius:16px;padding:24px;max-width:520px}
+dialog::backdrop{background:rgba(12,35,64,.45)}
+dialog ul{padding-left:1.2em}
+dialog li{margin:.3em 0}
+.saved{font-size:.8rem;color:var(--muted)}
+#report{display:none}
+@media (max-width:760px){.row3,.addform{grid-template-columns:1fr}.savebig{grid-template-columns:1fr}.bar{grid-template-columns:100px 1fr 90px}.step{grid-template-columns:1fr}table.ex{font-size:.85rem}}
+
+/* ---------- PRINT REPORT ---------- */
+@page{size:letter;margin:.6in}
+@media print{
+  body>*:not(#report){display:none!important}
+  #report{display:block!important;font-family:Calibri,Arial,sans-serif;font-size:10.5pt;color:#000;position:relative}
+  #report h1{font-family:Cambria,Georgia,serif;font-size:20pt;color:#0C2340;margin:2pt 0 4pt}
+  #report h2{break-after:avoid;font-family:Cambria,Georgia,serif;font-size:13pt;color:#0C2340;margin:12pt 0 4pt;border-bottom:1pt solid #AE9142;padding-bottom:2pt}
+  #report .eyebrow{font-size:8pt;letter-spacing:1.5pt;color:#8C7535;font-weight:700}
+  #report .meta{display:flex;gap:24pt;font-size:10pt;margin-bottom:6pt}
+  #report table{width:100%;border-collapse:collapse;font-size:9.5pt}
+  #report th,#report td{border:.75pt solid #9AA8BB;padding:3pt 5pt;text-align:left}
+  #report td.r,#report th.r{text-align:right}
+  #report .rbar{display:inline-block;height:8pt;border:.75pt solid #0C2340;background:repeating-linear-gradient(45deg,#0C2340 0 1.5pt,transparent 1.5pt 3pt);vertical-align:middle;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #report .refl{white-space:pre-wrap;border:.75pt solid #9AA8BB;padding:5pt 7pt;margin:2pt 0 6pt}
+  #report .q{font-weight:700;color:#0C2340;margin-top:6pt}
+  #report .foot{margin-top:14pt;font-size:8pt;color:#555;border-top:.75pt solid #AE9142;padding-top:4pt}
+  #report .wm{position:fixed;top:40%;left:0;right:0;text-align:center;font-size:54pt;font-weight:700;color:rgba(192,57,43,.13);transform:rotate(-28deg);z-index:0;font-family:Cambria,serif}
+  #report .avoid{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <span class="mono" aria-hidden="true">A</span>
+  <div><p class="course">Personal Finance · Week 8 · Assignment A6</p>
+  <h1>Money Spending <em>Analyzer</em></h1>
+  <p class="lede">List your monthly expenses, sort them, find two things to cut, and reflect. Due Week 9.</p></div>
+</div></header>
+
+<main class="wrap">
+  <section class="step">
+    <div class="sn">1</div>
+    <div>
+      <h2>About you</h2>
+      <div class="row3">
+        <div><label for="fn">First name</label><input type="text" id="fn" autocomplete="given-name"></div>
+        <div><label for="ln">Last name</label><input type="text" id="ln" autocomplete="family-name"></div>
+        <div><label for="dt">Date</label><input type="date" id="dt"></div>
+      </div>
+      <div class="mode" role="radiogroup" aria-label="Which numbers will you use?">
+        <label><input type="radio" name="mode" value="own" checked> My own numbers (estimates are fine)</label>
+        <label><input type="radio" name="mode" value="sample"> Fictional sample student (Alex)</label>
+      </div>
+      <p class="hint" style="margin-top:10px">Your work saves on this device only. Nothing is sent anywhere. Never type account numbers or passwords. Round numbers and estimates are fine.</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="sn">2</div>
+    <div>
+      <h2>Write down your monthly expenses</h2>
+      <p>Add every regular expense. Choose a category for each one.</p>
+      <div class="addform">
+        <div><label for="en">Expense</label><input type="text" id="en" placeholder="e.g. Rent"></div>
+        <div><label for="ea">Per month ($)</label><input type="number" id="ea" min="0" step="1" placeholder="0"></div>
+        <div><label for="ec">Category</label><select id="ec"></select></div>
+        <button class="btn" id="addBtn">Add</button>
+      </div>
+      <div class="cats"><span class="hint small">Categories:</span><span id="catList" class="cats" style="margin:0"></span>
+        <span class="addcat"><input type="text" id="newCat" placeholder="Add a category" aria-label="New category name"><button class="btn ghost" id="addCat" style="padding:5px 12px">Add</button></span></div>
+      <div id="list"></div>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="sn">3</div>
+    <div>
+      <h2>See your spending</h2>
+      <p class="total" id="total">$0 <small>per month</small></p>
+      <div class="bars" id="bars"></div>
+      <p class="hint" id="biggest" style="margin-top:10px"></p>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="sn">4</div>
+    <div>
+      <h2>Find two things to cut</h2>
+      <p>In the table above, tick <b>Cut</b> next to two expenses. Change the amount if you will only reduce it (for example, eating out from $260 to $160 saves $100).</p>
+      <div class="savebig">
+        <div class="sv"><div class="v" id="svM">$0</div><div class="l">saved per month</div></div>
+        <div class="sv"><div class="v" id="svY">$0</div><div class="l">saved per year</div></div>
+        <div class="sv"><div class="v" id="svI">$0</div><div class="l">if you invest it at 8% for 10 years</div></div>
+      </div>
+      <p class="hint" id="cutNote" style="margin-top:8px"></p>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="sn">5</div>
+    <div>
+      <h2>Reflect</h2>
+      <p>Answer each question in full sentences. Suggested length: 50–100 words each.</p>
+      <div class="prompt"><label for="r1">1. What was challenging about tracking and sorting your expenses?</label><textarea id="r1"></textarea><div class="wc" id="w1"></div></div>
+      <div class="prompt"><label for="r2">2. What did you learn or gain from this exercise? Did anything surprise you?</label><textarea id="r2"></textarea><div class="wc" id="w2"></div></div>
+      <div class="prompt"><label for="r3">3. How will you make your two cuts, and what will you do with the money you save?</label><textarea id="r3"></textarea><div class="wc" id="w3"></div></div>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="sn">6</div>
+    <div>
+      <h2>Save as PDF and send it</h2>
+      <p>Press the button. In the print window, choose <b>Save as PDF</b> as the destination. Name your file:</p>
+      <p><span class="fname" id="fname">Lastname_Firstname_A6.pdf</span></p>
+      <div class="final">
+        <button class="btn gold" id="saveBtn">Save as PDF</button>
+        <button class="btn ghost" id="resetBtn">Start over</button>
+        <span class="saved" id="saved" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlg">
+  <h3 id="dlgTitle">Almost there</h3>
+  <ul id="dlgList"></ul>
+  <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn" id="dlgFix">Go back and fix</button><button class="btn ghost" id="dlgAnyway" hidden>Save anyway</button></p>
+</dialog>
+
+<div id="report"></div>
+
+<footer class="site-foot"><div class="wrap"><span>Copyright © 2026 Approach International Student Center, Inc. - Revised on November 22, 2026</span><span>General financial education, not personal advice.</span></div></footer>
+
+<script>
+const KEY='pf-w8-a6-analyzer';
+const DEFAULT_CATS=['Necessity','Transportation','Pleasure','Education','Children','Other'];
+const SAMPLE=[
+ ['Rent (shared apartment)',950,'Necessity'],['Groceries',320,'Necessity'],['Phone plan',65,'Necessity'],['Electricity and internet',70,'Necessity'],
+ ['Monthly transit pass',90,'Transportation'],['Rideshare trips',110,'Transportation'],
+ ['Eating out',260,'Pleasure'],['Coffee shops',75,'Pleasure'],['Streaming subscriptions',45,'Pleasure'],['Gym membership',40,'Pleasure'],
+ ['Course books',30,'Education'],['Online course',20,'Education'],
+ ['School supplies for daughter',40,'Children'],['Gifts for family',60,'Other']
+];
+let S={fn:'',ln:'',dt:'',mode:'own',cats:DEFAULT_CATS.slice(),own:[],sample:null,r1:'',r2:'',r3:''};
+const $=id=>document.getElementById(id);
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const words=t=>(t.trim().match(/\S+/g)||[]).length;
+const items=()=>S.mode==='sample'?S.sample:S.own;
+let uid=1;const mk=(n,a,c)=>({id:uid++,n,a,c,cut:false,ca:a});
+
+function load(){try{const v=localStorage.getItem(KEY);if(v){const o=JSON.parse(v);S=Object.assign(S,o);}}catch(e){}
+  if(!S.sample)S.sample=SAMPLE.map(x=>mk(...x));
+  uid=Math.max(1,...S.own.map(x=>x.id+1),...S.sample.map(x=>x.id+1));
+  if(!S.dt)S.dt=new Date().toISOString().slice(0,10);}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));$('saved').textContent='Saved on this device · '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});}catch(e){$('saved').textContent='This browser can\'t save automatically. Finish in one session.';}}
+
+function renderCats(){
+  $('ec').innerHTML=S.cats.map(c=>'<option>'+esc(c)+'</option>').join('');
+  $('catList').innerHTML=S.cats.map(c=>'<span class="cat">'+esc(c)+'</span>').join('');
+}
+function renderList(){
+  const it=items();
+  if(!it.length){$('list').innerHTML='<div class="empty">No expenses yet. Start with the biggest one, usually rent.</div>';return;}
+  $('list').innerHTML='<table class="ex"><thead><tr><th>Expense</th><th class="amt" style="text-align:right">Per month</th><th>Category</th><th>Cut?</th><th><span class="hint">Remove</span></th></tr></thead><tbody>'+
+   it.map(x=>'<tr class="'+(x.cut?'cut':'')+'" data-id="'+x.id+'"><td>'+esc(x.n)+'</td><td class="amt">'+fmt(x.a)+'</td><td><select data-f="c" aria-label="Category for '+esc(x.n)+'">'+S.cats.map(c=>'<option'+(c===x.c?' selected':'')+'>'+esc(c)+'</option>').join('')+'</select></td>'+
+   '<td><span class="cutbox"><input type="checkbox" data-f="cut" '+(x.cut?'checked':'')+' aria-label="Cut '+esc(x.n)+'">'+(x.cut?'<span>save $</span><input type="number" data-f="ca" min="1" max="'+x.a+'" value="'+x.ca+'" aria-label="Amount saved">':'')+'</span></td>'+
+   '<td><button class="del" data-f="del" aria-label="Remove '+esc(x.n)+'">✕</button></td></tr>').join('')+'</tbody></table>';
+}
+function renderSummary(){
+  const it=items(),tot=it.reduce((s,x)=>s+x.a,0);
+  $('total').innerHTML=fmt(tot)+' <small>per month · '+fmt(tot*12)+' per year</small>';
+  const by={};it.forEach(x=>by[x.c]=(by[x.c]||0)+x.a);
+  const rows=Object.entries(by).sort((a,b)=>b[1]-a[1]);
+  $('bars').innerHTML=rows.map(([c,v])=>'<div class="bar"><span>'+esc(c)+'</span><div class="track"><div class="fill" style="width:'+(v/rows[0][1]*100)+'%"></div></div><span class="n">'+fmt(v)+' · '+Math.round(v/tot*100)+'%</span></div>').join('');
+  $('biggest').textContent=rows.length?'Your biggest category is '+rows[0][0]+' ('+Math.round(rows[0][1]/tot*100)+'% of your spending).':'';
+  const cuts=it.filter(x=>x.cut),m=cuts.reduce((s,x)=>s+(+x.ca||0),0);
+  let fv=0;for(let k=0;k<120;k++)fv=fv*(1+.08/12)+m;
+  $('svM').textContent=fmt(m);$('svY').textContent=fmt(m*12);$('svI').textContent=fmt(fv);
+  $('cutNote').textContent=cuts.length<2?'Choose '+(2-cuts.length)+' more expense'+(cuts.length===1?'':'s')+' to cut.':cuts.length>2?'You chose '+cuts.length+' cuts. The assignment asks for two, but more is fine.':'Two cuts chosen: '+cuts.map(x=>x.n).join(' and ')+'.';
+}
+function renderName(){
+  const clean=s=>s.trim().replace(/\s+/g,'-').replace(/[^\p{L}\p{N}-]/gu,'');
+  const f=(clean(S.ln)||'Lastname')+'_'+(clean(S.fn)||'Firstname')+'_A6';
+  $('fname').textContent=f+'.pdf';return f;
+}
+function renderWC(){[1,2,3].forEach(n=>{const w=words(S['r'+n]);const el=$('w'+n);el.textContent=w+' words';el.className='wc'+(w>=50?' good':'');});}
+function renderAll(){renderCats();renderList();renderSummary();renderName();renderWC();}
+
+function bind(){
+  $('fn').value=S.fn;$('ln').value=S.ln;$('dt').value=S.dt;
+  ['r1','r2','r3'].forEach(k=>$(k).value=S[k]);
+  document.querySelector('input[name=mode][value='+S.mode+']').checked=true;
+  ['fn','ln','dt'].forEach(k=>$(k).addEventListener('input',e=>{S[k]=e.target.value;renderName();save();}));
+  ['r1','r2','r3'].forEach(k=>$(k).addEventListener('input',e=>{S[k]=e.target.value;renderWC();save();}));
+  document.querySelectorAll('input[name=mode]').forEach(r=>r.addEventListener('change',e=>{S.mode=e.target.value;renderAll();save();}));
+  const add=()=>{const n=$('en').value.trim(),a=Math.round(+$('ea').value);
+    if(!n){$('en').focus();return;} if(!(a>0)){$('ea').focus();return;}
+    items().push(mk(n,a,$('ec').value));$('en').value='';$('ea').value='';$('en').focus();renderAll();save();};
+  $('addBtn').addEventListener('click',add);
+  [$('en'),$('ea')].forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter')add();}));
+  $('addCat').addEventListener('click',()=>{const c=$('newCat').value.trim();if(c&&!S.cats.includes(c)){S.cats.push(c);$('newCat').value='';renderAll();save();}});
+  $('list').addEventListener('change',e=>{const tr=e.target.closest('tr');if(!tr)return;const x=items().find(i=>i.id==tr.dataset.id),f=e.target.dataset.f;
+    if(f==='c')x.c=e.target.value;
+    if(f==='cut'){x.cut=e.target.checked;x.ca=x.a;}
+    if(f==='ca'){x.ca=Math.max(1,Math.min(x.a,Math.round(+e.target.value)||x.a));}
+    renderList();renderSummary();save();});
+  $('list').addEventListener('click',e=>{if(e.target.dataset.f!=='del')return;const id=e.target.closest('tr').dataset.id;
+    const arr=items();arr.splice(arr.findIndex(i=>i.id==id),1);renderAll();save();});
+  $('resetBtn').addEventListener('click',()=>{if(!confirm('Delete everything on this page and start over?'))return;
+    try{localStorage.removeItem(KEY);}catch(e){} location.reload();});
+  $('saveBtn').addEventListener('click',check);
+  $('dlgFix').addEventListener('click',()=>$('dlg').close());
+  $('dlgAnyway').addEventListener('click',()=>{$('dlg').close();doPrint();});
+}
+
+function check(){
+  const it=items(),must=[],warn=[];
+  if(!S.fn.trim()||!S.ln.trim())must.push('Write your first and last name (Step 1).');
+  if(it.length<5)must.push('Add at least 5 expenses (Step 2). You have '+it.length+'.');
+  if(it.filter(x=>x.cut).length<2)must.push('Tick "Cut" for two expenses (Step 4).');
+  [1,2,3].forEach(n=>{const w=words(S['r'+n]);if(w===0)must.push('Answer reflection question '+n+' (Step 5).');else if(w<50)warn.push('Reflection '+n+' has '+w+' words. The suggested length is 50–100.');});
+  if(!must.length&&!warn.length){doPrint();return;}
+  $('dlgTitle').textContent=must.length?'Almost there. Please finish these first:':'Ready, with a few suggestions:';
+  $('dlgList').innerHTML=must.concat(warn).map(t=>'<li>'+t+'</li>').join('');
+  $('dlgAnyway').hidden=must.length>0;
+  $('dlg').showModal();
+}
+function doPrint(){
+  const it=items(),tot=it.reduce((s,x)=>s+x.a,0),by={};it.forEach(x=>by[x.c]=(by[x.c]||0)+x.a);
+  const rows=Object.entries(by).sort((a,b)=>b[1]-a[1]),cuts=it.filter(x=>x.cut),m=cuts.reduce((s,x)=>s+(+x.ca||0),0);
+  let fv=0;for(let k=0;k<120;k++)fv=fv*(1+.08/12)+m;
+  const d=S.dt?new Date(S.dt+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}):'';
+  const sorted=it.slice().sort((a,b)=>S.cats.indexOf(a.c)-S.cats.indexOf(b.c)||b.a-a.a);
+  $('report').innerHTML=(S.mode==='sample'?'<div class="wm">FICTIONAL SAMPLE</div>':'')+
+   '<div class="eyebrow">APPROACH INTERNATIONAL STUDENT CENTER · PERSONAL FINANCE · FALL 2026</div>'+
+   '<h1>A6 · Money Spending Analysis · Week 8</h1>'+
+   '<div class="meta"><span><b>Student:</b> '+esc(S.fn+' '+S.ln)+'</span><span><b>Date:</b> '+d+'</span><span><b>Numbers:</b> '+(S.mode==='sample'?'Fictional sample student (Alex)':'Student\'s own estimates')+'</span></div>'+
+   '<h2>Spending by category</h2><table class="avoid"><thead><tr><th>Category</th><th class="r">Per month</th><th class="r">Share</th><th style="width:40%">Chart</th></tr></thead><tbody>'+
+   rows.map(([c,v])=>'<tr><td>'+esc(c)+'</td><td class="r">'+fmt(v)+'</td><td class="r">'+Math.round(v/tot*100)+'%</td><td><span class="rbar" style="width:'+Math.max(2,v/rows[0][1]*95)+'%"></span></td></tr>').join('')+
+   '<tr><td><b>Total</b></td><td class="r"><b>'+fmt(tot)+'</b></td><td class="r">100%</td><td>'+fmt(tot*12)+' per year</td></tr></tbody></table>'+
+   '<h2>All expenses</h2><table><thead><tr><th>Expense</th><th>Category</th><th class="r">Per month</th><th class="r">Cut</th></tr></thead><tbody>'+
+   sorted.map(x=>'<tr><td>'+esc(x.n)+'</td><td>'+esc(x.c)+'</td><td class="r">'+fmt(x.a)+'</td><td class="r">'+(x.cut?'save '+fmt(x.ca):'')+'</td></tr>').join('')+'</tbody></table>'+
+   '<div class="avoid"><h2>My cuts</h2><table><tbody>'+cuts.map(x=>'<tr><td>'+esc(x.n)+' ('+esc(x.c)+')</td><td class="r">'+fmt(x.a)+' → '+fmt(x.a-x.ca)+'</td><td class="r">saves '+fmt(x.ca)+'/month</td></tr>').join('')+
+   '<tr><td><b>Total savings</b></td><td class="r"><b>'+fmt(m)+' per month · '+fmt(m*12)+' per year</b></td><td class="r">'+fmt(fv)+' if invested at 8% for 10 years</td></tr></tbody></table></div>'+
+   '<h2>Reflection</h2>'+
+   ['What was challenging about tracking and sorting your expenses?','What did you learn or gain from this exercise? Did anything surprise you?','How will you make your two cuts, and what will you do with the money you save?']
+     .map((q,k)=>'<div class="avoid"><div class="q">'+(k+1)+'. '+q+'</div><div class="refl">'+esc(S['r'+(k+1)])+'</div></div>').join('')+
+   '<div class="foot">Copyright © 2026 Approach International Student Center, Inc. - Revised on November 22, 2026 · Investment figure is an illustration, not a prediction.</div>';
+  const old=document.title;document.title=renderName();
+  window.print();
+  setTimeout(()=>document.title=old,1000);
+}
+load();bind();renderAll();
+</script>
+</body>
+</html>

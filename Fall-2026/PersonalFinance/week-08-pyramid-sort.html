@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pyramid Sort · Personal Finance Week 8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0C2340; --navy2:#143865; --navy3:#1C4F8F;
+  --gold:#AE9142; --goldb:#D39F10; --golddk:#8C7535;
+  --warm:#EFE9D9; --sky:#EDF2F9; --sky2:#E1E8F2; --sky3:#C1CDDD;
+  --ink:#1A1A1A; --ink2:#3D3D3D; --muted:#636363;
+  --teal:#0E6B6B; --amber:#B45309; --red:#C0392B; --green:#26890C;
+  --paper:#FFFFFF;
+  --serif:Cambria,"Cambria Math",Georgia,"Times New Roman",serif;
+  --sans:"Montserrat","Segoe UI",Calibri,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--navy);line-height:1.15;margin:0}
+h2{font-size:1.65rem}
+h3{font-size:1.2rem}
+p{margin:.4em 0}
+a{color:var(--navy3)}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--goldb);outline-offset:2px}
+
+/* Header band */
+.top{background:var(--navy);color:var(--warm);border-bottom:4px solid var(--gold)}
+.top-in{display:flex;align-items:center;gap:16px;padding-top:18px;padding-bottom:18px}
+.mono{flex:0 0 auto;width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-weight:700;font-size:24px;color:var(--gold)}
+.course{margin:0;font-size:.8rem;letter-spacing:.06em;color:var(--gold);font-weight:600}
+.top h1{color:var(--warm);font-size:clamp(1.6rem,3.5vw,2.3rem)}
+.top h1 em{color:var(--gold)}
+.top .lede{margin:2px 0 0;font-size:.95rem;color:var(--warm);opacity:.92}
+
+main.wrap{padding-top:28px;padding-bottom:40px}
+.panel{background:var(--sky);border-radius:14px;padding:20px 22px}
+.hint{color:var(--muted);font-size:.9rem}
+.small{font-size:.88rem}
+
+.btn{appearance:none;border:2px solid var(--navy);background:var(--navy);color:#fff;border-radius:999px;padding:10px 20px;font-weight:600;cursor:pointer;transition:background .15s,color .15s}
+.btn:hover{background:var(--navy2);border-color:var(--navy2)}
+.btn.ghost{background:transparent;color:var(--navy)}
+.btn.ghost:hover{background:var(--sky2)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.btn.gold:hover{background:var(--goldb);border-color:var(--goldb)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.tab{border:2px solid var(--sky3);background:#fff;color:var(--navy);border-radius:999px;padding:8px 18px;cursor:pointer;font-weight:600}
+.tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+
+label{font-weight:600;color:var(--navy);font-size:.92rem}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;border:2px solid var(--sky3);border-radius:10px;padding:9px 11px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--navy3);outline:none}
+input[type=range]{width:100%;accent-color:var(--navy)}
+
+.frames{border-left:4px solid var(--gold);padding:6px 0 6px 14px;margin:12px 0}
+.frames p{font-family:var(--serif);font-style:italic;color:var(--ink2);margin:.2em 0}
+
+.site-foot{border-top:1px solid var(--sky3);padding:16px 0 28px;color:var(--muted);font-size:.8rem}
+.site-foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.game{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;align-items:start}
+.status{display:flex;gap:22px;margin-bottom:14px;font-weight:600;color:var(--navy)}
+.status span b{font-family:var(--serif);font-size:1.6rem;font-weight:400;color:var(--gold);margin-right:4px}
+.card{background:#fff;border:2px solid var(--navy);border-radius:16px;padding:26px 24px;min-height:170px;display:flex;flex-direction:column;justify-content:center;box-shadow:6px 6px 0 var(--sky2)}
+.card .q{font-family:var(--serif);font-size:1.45rem;color:var(--navy);line-height:1.3}
+.card .ask{color:var(--muted);font-size:.9rem;margin-top:10px}
+.feedback{margin-top:16px;border-radius:12px;padding:14px 16px;display:none}
+.feedback.ok{display:block;border:2px solid var(--green);background:#F1F8EE}
+.feedback.no{display:block;border:2px solid var(--red);background:#FCF0EF}
+.feedback strong{display:block;margin-bottom:4px}
+.feedback.ok strong{color:var(--green)} .feedback.no strong{color:var(--red)}
+.next{margin-top:14px}
+
+.pyr{margin-top:10px;display:flex;flex-direction:column;align-items:center;gap:6px;user-select:none}
+.tier{border:0;cursor:pointer;color:#fff;font-family:var(--sans);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 0 14px;transition:filter .15s,transform .1s}
+.tier:hover:not(:disabled){filter:brightness(1.15)}
+.tier:active:not(:disabled){transform:translateY(1px)}
+.tier:disabled{cursor:default}
+.tier .nm{font-family:var(--serif);font-size:1.15rem;line-height:1.15;text-align:center}
+.tier .tag{font-size:.75rem;opacity:.9;margin-top:4px;text-align:center}
+.t-top{width:52%;height:165px;background:var(--gold);color:var(--navy);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.t-mid{width:70%;height:110px;background:var(--navy3);clip-path:polygon(15% 0,85% 0,100% 100%,0 100%)}
+.t-base{width:100%;height:110px;background:var(--navy);clip-path:polygon(11% 0,89% 0,100% 100%,0 100%)}
+.tier.flash-ok{filter:drop-shadow(0 0 0 transparent) brightness(1.25)}
+.axis{display:flex;justify-content:space-between;width:100%;font-size:.8rem;color:var(--muted);margin-top:8px}
+.placed{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:90%;margin-top:4px}
+.chip{background:rgba(255,255,255,.18);border-radius:999px;padding:1px 8px;font-size:.68rem}
+.t-top .chip{background:rgba(12,35,64,.15)}
+
+.end{display:none}
+.end.show{display:block}
+.end h2 em{color:var(--gold)}
+.review{margin-top:14px;display:grid;gap:10px}
+.review div{border:2px solid var(--sky3);border-radius:12px;padding:10px 14px}
+.review b{color:var(--navy)}
+@media (max-width:760px){.game{grid-template-columns:1fr}.t-top{height:120px}.t-mid,.t-base{height:96px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <span class="mono" aria-hidden="true">A</span>
+  <div><p class="course">Personal Finance · Week 8</p>
+  <h1>Pyramid <em>Sort</em></h1>
+  <p class="lede">Read each card. Tap the level of the Pyramid of Investing Options where it belongs.</p></div>
+</div></header>
+
+<main class="wrap">
+  <div class="game" id="game">
+    <section aria-label="Current card">
+      <div class="status"><span><b id="num">1</b>of 12</span><span><b id="score">0</b>correct</span><span><b id="streak">0</b>streak</span></div>
+      <div class="card" aria-live="polite">
+        <div class="q" id="cardText"></div>
+        <div class="ask">Where does this belong? Tap a level of the pyramid.</div>
+      </div>
+      <div class="feedback" id="fb" role="status"><strong id="fbHead"></strong><span id="fbText"></span></div>
+      <button class="btn next" id="nextBtn" hidden>Next card</button>
+    </section>
+
+    <section aria-label="Pyramid of Investing Options">
+      <div class="pyr">
+        <button class="tier t-top" data-level="top"><span class="nm">Target date<br>funds</span><span class="tag">most convenience</span><span class="placed" id="p-top"></span></button>
+        <button class="tier t-mid" data-level="mid"><span class="nm">Index funds &amp; mutual funds</span><span class="tag">somewhat convenient</span><span class="placed" id="p-mid"></span></button>
+        <button class="tier t-base" data-level="base"><span class="nm">Stocks · Bonds · Cash</span><span class="tag">most control, least convenient</span><span class="placed" id="p-base"></span></button>
+        <div class="axis"><span>↑ More convenience, less control</span><span>↓ More control, more work</span></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="end panel" id="end" aria-live="polite">
+    <h2 id="endTitle"></h2>
+    <p id="endText"></p>
+    <div class="review" id="review"></div>
+    <p style="margin-top:16px"><button class="btn" id="again">Play again</button></p>
+  </section>
+</main>
+
+<footer class="site-foot"><div class="wrap"><span>Copyright © 2026 Approach International Student Center, Inc. - Revised on November 22, 2026</span><span>Source: Sethi, <i>I Will Teach You to Be Rich</i>, Ch. 7. General financial education, not personal advice.</span></div></footer>
+
+<script>
+const CARDS=[
+ {t:"Shares of one company, like Amazon",l:"base",w:"Buying one company's stock is an individual stock: the base of the pyramid. Very high control, but very unpredictable."},
+ {t:"An IOU from the government that pays you back with interest",l:"base",w:"That's a bond. Bonds are a basic building block at the base: predictable, but lower returns than stocks."},
+ {t:"Money waiting in a money market account",l:"base",w:"That's cash. It's the safest part of a portfolio but gives the lowest reward."},
+ {t:"TIPS (Treasury inflation-protected securities)",l:"base",w:"TIPS are a type of government bond, so they sit at the base with other bonds."},
+ {t:"A fund run by a computer that tries to match the S&P 500",l:"mid",w:"That's an index fund. It matches the market with very low fees: the middle level."},
+ {t:"A fund where a manager picks stocks and charges about 1% a year",l:"mid",w:"That's an actively managed mutual fund. Same middle level as index funds, but with higher fees."},
+ {t:"VTSMX: Vanguard Total Stock Market Index Fund",l:"mid",w:"The word Index gives it away. Index funds are in the middle of the pyramid."},
+ {t:"Vanguard Target Retirement 2060",l:"top",w:"A target date fund, named for the year you plan to retire. It's at the top: the most convenient choice."},
+ {t:"A \"fund of funds\" that becomes more conservative as you get older",l:"top",w:"Target date funds hold other funds and rebalance automatically as you approach retirement."},
+ {t:"The most control, but the least convenient to choose and maintain",l:"base",w:"Picking individual stocks and bonds gives you full control, but it's a lot of work: the base."},
+ {t:"The most convenient choice, but the least control",l:"top",w:"Target date funds do the work for you. You give up some control in exchange for convenience."},
+ {t:"Can have very low fees (index) or high fees (many mutual funds)",l:"mid",w:"This describes the middle level. Index funds are cheap; actively managed mutual funds are often expensive."}
+];
+const NAMES={top:"Target date funds",mid:"Index funds & mutual funds",base:"Stocks · Bonds · Cash"};
+let deck=[],i=0,score=0,streak=0,best=0,answered=false,misses=[];
+const $=id=>document.getElementById(id);
+const tiers=[...document.querySelectorAll('.tier')];
+
+function shuffle(a){for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];}return a}
+function start(){
+  deck=shuffle(CARDS.slice());i=0;score=0;streak=0;best=0;misses=[];
+  ['top','mid','base'].forEach(k=>$('p-'+k).innerHTML='');
+  $('end').classList.remove('show');$('game').style.display='';
+  show();
+}
+function show(){
+  answered=false;const c=deck[i];
+  $('cardText').textContent=c.t;$('num').textContent=i+1;
+  $('score').textContent=score;$('streak').textContent=streak;
+  $('fb').className='feedback';$('nextBtn').hidden=true;
+  tiers.forEach(t=>t.disabled=false);
+}
+function pick(level){
+  if(answered)return;answered=true;
+  const c=deck[i],ok=level===c.l;
+  if(ok){score++;streak++;best=Math.max(best,streak);}else{streak=0;misses.push({c,level});}
+  $('score').textContent=score;$('streak').textContent=streak;
+  $('fb').className='feedback '+(ok?'ok':'no');
+  $('fbHead').textContent=ok?'Correct!':'Not quite. It belongs in: '+NAMES[c.l];
+  $('fbText').textContent=c.w;
+  const chip=document.createElement('span');chip.className='chip';chip.textContent=(i+1);
+  $('p-'+c.l).appendChild(chip);
+  tiers.forEach(t=>t.disabled=true);
+  $('nextBtn').hidden=false;$('nextBtn').textContent=i===deck.length-1?'See my results':'Next card';
+  $('nextBtn').focus();
+}
+function next(){
+  i++;
+  if(i<deck.length){show();return;}
+  $('game').style.display='none';$('end').classList.add('show');
+  $('endTitle').innerHTML=score+' <em>out of 12</em>';
+  $('endText').textContent=(score>=10?'Excellent. You know the pyramid.':score>=7?'Good work. Review the cards below.':'Keep going. Read the review below, then play again.')+' Best streak: '+best+'.';
+  $('review').innerHTML=misses.length?misses.map(m=>'<div><b>'+m.c.t+'</b><br>You chose: '+NAMES[m.level]+'. Correct: '+NAMES[m.c.l]+'.<br><span class="hint">'+m.c.w+'</span></div>').join(''):'<div>No mistakes. Try explaining each level to a partner in one sentence.</div>';
+  $('again').focus();
+}
+tiers.forEach(t=>t.addEventListener('click',()=>pick(t.dataset.level)));
+$('nextBtn').addEventListener('click',next);
+$('again').addEventListener('click',start);
+start();
+</script>
+</body>
+</html>
