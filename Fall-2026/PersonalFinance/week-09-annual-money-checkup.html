@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annual Money Check-Up · Personal Finance Week 9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=bespoke-serif@400,500,700,400i&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0C2340; --navy-m:#143865; --gold:#AE9142; --gold-b:#D39F10; --gold-d:#8C7535;
+  --sky:#EDF2F9; --sky-d:#C1CDDD; --paper:#FFFFFF; --ink:#1A1A1A; --ink-s:#3D3D3D; --muted:#6B6B6B;
+  --green:#26890C; --green-s:#E3F2DE; --amber:#B45309; --amber-s:#FEF3C7; --red:#C0392B;
+  --serif:"Bespoke Serif", Cambria, Georgia, serif;
+  --sans:"Montserrat", Calibri, "Segoe UI", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--gold-b);outline-offset:2px}
+
+header.top{background:var(--navy);color:#fff;padding:28px 24px 0}
+.wrap{max-width:1040px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;font-size:.78rem;letter-spacing:.06em;color:#EFE9D9}
+.mono{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-weight:700;color:var(--gold);font-size:1.05rem}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.05;margin:18px 0 6px}
+h1 em{color:var(--gold);font-style:italic}
+.lede{color:#EFE9D9;max-width:60ch;margin:0 0 22px}
+
+nav.steps{display:flex;gap:4px;flex-wrap:wrap}
+nav.steps button{background:transparent;border:0;color:#C1CDDD;padding:12px 16px 14px;border-bottom:3px solid transparent;cursor:pointer;font-weight:600;font-size:.92rem}
+nav.steps button .n{font-family:var(--serif);font-style:italic;color:var(--gold);margin-right:6px;font-size:1.1rem}
+nav.steps button[aria-current="true"]{color:#fff;border-bottom-color:var(--gold)}
+nav.steps button:disabled{opacity:.45;cursor:not-allowed}
+
+main{padding:32px 24px 64px}
+section.step{display:none}
+section.step.on{display:block}
+h2{font-family:var(--serif);font-weight:500;font-size:1.9rem;color:var(--navy);margin:0 0 6px}
+h3{font-family:var(--serif);font-weight:500;font-size:1.35rem;color:var(--navy);margin:0}
+p.hint{color:var(--ink-s);max-width:68ch;margin:0 0 22px}
+
+.privacy{border:1.5px solid var(--gold);border-radius:6px;padding:14px 18px;margin:0 0 28px;color:var(--ink-s);max-width:760px}
+.privacy strong{color:var(--navy)}
+
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-bottom:28px}
+.mode{border:1.5px solid var(--sky-d);border-radius:8px;padding:20px;background:#fff;text-align:left;cursor:pointer}
+.mode:hover{border-color:var(--navy-m)}
+.mode[aria-pressed="true"]{border-color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.mode h3{margin-bottom:4px}
+.mode p{margin:0;color:var(--ink-s);font-size:.95rem}
+
+.personas{display:none;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:24px}
+.personas.on{display:grid}
+.persona{border:1px solid var(--sky-d);border-radius:8px;padding:16px;background:var(--sky);cursor:pointer;text-align:left}
+.persona[aria-pressed="true"]{border-color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.persona b{font-family:var(--serif);font-size:1.25rem;color:var(--navy);font-weight:500}
+.persona small{display:block;color:var(--muted);margin:2px 0 6px}
+.persona span{font-size:.9rem;color:var(--ink-s)}
+.fict{font-size:.8rem;color:var(--muted);margin:-12px 0 24px}
+
+.btn{background:var(--navy);color:#fff;border:0;border-radius:6px;padding:12px 22px;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--navy-m)}
+.btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+/* Spending plan */
+.csp{display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:36px;align-items:start}
+@media (max-width:760px){.csp{grid-template-columns:1fr}}
+label.f{display:block;font-weight:600;color:var(--navy);font-size:.9rem;margin:0 0 4px}
+.money{display:flex;align-items:center;border:1.5px solid var(--sky-d);border-radius:6px;background:#fff;margin-bottom:16px}
+.money span{padding:0 10px;color:var(--muted)}
+.money input{border:0;padding:10px 10px 10px 0;width:100%;background:transparent;color:var(--ink)}
+.money:focus-within{border-color:var(--navy)}
+.sub{font-size:.8rem;color:var(--muted);font-weight:500}
+.leftover{padding:10px 14px;border-radius:6px;font-weight:600;margin-top:4px}
+.leftover.ok{color:var(--green);border:1.5px solid var(--green)}
+.leftover.warn{color:var(--amber);border:1.5px solid var(--amber)}
+
+.bars{display:flex;flex-direction:column;gap:22px}
+.bar h4{margin:0 0 2px;display:flex;justify-content:space-between;gap:12px;font-size:1rem;color:var(--navy)}
+.bar h4 .pct{font-family:var(--serif);font-size:1.5rem;font-weight:500}
+.track{position:relative;height:16px;background:var(--sky);border-radius:8px;overflow:hidden}
+.zone{position:absolute;top:0;bottom:0;background:rgba(38,137,12,.18);border-left:2px solid var(--green);border-right:2px solid var(--green)}
+.fill{position:absolute;left:0;top:4px;bottom:4px;background:var(--navy);border-radius:4px;transition:width .35s ease}
+.bar .meta{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin-top:4px}
+.tag{font-weight:700;font-size:.78rem;letter-spacing:.02em;padding:2px 8px;border-radius:4px}
+.tag.ok{color:var(--green);background:var(--green-s)}
+.tag.hi,.tag.lo{color:var(--amber);background:var(--amber-s)}
+.tag.na{color:var(--muted);background:var(--sky)}
+
+/* Checklist */
+.sec{border-top:1.5px solid var(--sky-d);padding:22px 0}
+.sec header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
+.sec .time{font-size:.85rem;color:var(--gold-d);font-weight:600}
+.item{display:grid;grid-template-columns:1fr auto;gap:12px 20px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--sky-d)}
+.item:last-child{border-bottom:0}
+.item p{margin:0}
+.item .why{display:block;color:var(--muted);font-size:.85rem}
+@media (max-width:760px){.item{grid-template-columns:1fr}}
+.choice{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.choice button{border:1.5px solid var(--sky-d);background:#fff;border-radius:20px;padding:6px 14px;cursor:pointer;font-size:.85rem;font-weight:600;color:var(--ink-s)}
+.choice button[aria-pressed="true"].done{border-color:var(--green);color:var(--green);background:var(--green-s)}
+.choice button[aria-pressed="true"].plan{border-color:var(--navy);color:#fff;background:var(--navy)}
+.choice button[aria-pressed="true"].skip{border-color:var(--muted);color:var(--ink);background:var(--sky)}
+.choice select{border:1.5px solid var(--navy);border-radius:20px;padding:5px 10px;font-size:.85rem;background:#fff;color:var(--navy)}
+.progress{position:sticky;top:0;background:#fff;padding:10px 0;z-index:2;display:flex;gap:14px;align-items:center;border-bottom:1px solid var(--sky)}
+.progress .pbar{flex:1;height:8px;background:var(--sky);border-radius:4px;overflow:hidden}
+.progress .pbar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+
+/* Plan */
+.plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media (max-width:760px){.plan-grid{grid-template-columns:1fr}}
+textarea{width:100%;min-height:84px;border:1.5px solid var(--sky-d);border-radius:6px;padding:10px;resize:vertical}
+textarea:focus{border-color:var(--navy);outline:none}
+.month{margin:0 0 14px}
+.month h4{margin:0 0 4px;font-family:var(--serif);font-weight:500;font-size:1.15rem;color:var(--gold-d)}
+.month ul,.donelist{margin:0;padding-left:20px}
+.month li,.donelist li{margin:2px 0}
+.empty{color:var(--muted);font-style:italic}
+.sumtable{width:100%;border-collapse:collapse;font-size:.95rem}
+.sumtable td,.sumtable th{padding:6px 4px;border-bottom:1px solid var(--sky);text-align:left}
+.sumtable th{color:var(--navy)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:6px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+footer{color:var(--muted);font-size:.78rem;text-align:center;padding:20px}
+
+@media print{
+  header.top,nav.steps,.no-print,.progress,section.step:not(#s4){display:none!important}
+  #s4{display:block!important}
+  main{padding:0}
+  body{font-size:12pt}
+  textarea{border:1px solid #999;min-height:auto}
+  .print-head{display:block!important}
+}
+.print-head{display:none;border-bottom:2px solid var(--gold);margin-bottom:16px;padding-bottom:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="mono">A</span><span>APPROACH INTERNATIONAL STUDENT CENTER · PERSONAL FINANCE · WEEK 9</span></div>
+    <h1>Annual Money <em>Check-Up</em></h1>
+    <p class="lede">Once a year, check your money system the way you would check a car. It takes a few hours, and then your system keeps working for you.</p>
+    <nav class="steps" aria-label="Steps">
+      <button data-go="1" aria-current="true"><span class="n">1</span>Get started</button>
+      <button data-go="2"><span class="n">2</span>Spending plan</button>
+      <button data-go="3"><span class="n">3</span>Checklist</button>
+      <button data-go="4"><span class="n">4</span>My action plan</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="step on" id="s1">
+  <h2>Whose money are we checking?</h2>
+  <p class="hint">You can use rough numbers from your own life, or practice with a fictional person. Both are fine.</p>
+  <div class="privacy"><strong>Privacy first.</strong> Use rough, rounded numbers. Never type account numbers, passwords, or Social Security numbers. Nothing you enter is sent anywhere. It stays in this browser on this device only.</div>
+  <div class="modes">
+    <button class="mode" data-mode="own" aria-pressed="false"><h3>My own estimates</h3><p>Plan with rough numbers from your own life.</p></button>
+    <button class="mode" data-mode="persona" aria-pressed="false"><h3>A practice persona</h3><p>Help a fictional person make their plan.</p></button>
+  </div>
+  <div class="personas" id="personas"></div>
+  <p class="fict no-print" id="fictnote" hidden>All personas are fictional practice materials.</p>
+  <div class="row"><button class="btn" id="start" disabled>Start the check-up</button></div>
+</section>
+
+<section class="step" id="s2">
+  <h2 id="s2title">Evaluate the Conscious Spending Plan</h2>
+  <p class="hint">Enter monthly take-home pay (money after taxes) and how it is split. The green zone on each bar shows the textbook guideline.</p>
+  <div class="csp">
+    <div>
+      <label class="f" for="income">Monthly take-home pay</label>
+      <div class="money"><span>$</span><input id="income" type="number" min="0" step="10" inputmode="numeric"></div>
+      <label class="f" for="fixed">Fixed costs <span class="sub">rent, bills, groceries, transportation</span></label>
+      <div class="money"><span>$</span><input id="fixed" type="number" min="0" step="10" inputmode="numeric"></div>
+      <label class="f" for="invest">Investments <span class="sub">401(k), Roth IRA, other</span></label>
+      <div class="money"><span>$</span><input id="invest" type="number" min="0" step="10" inputmode="numeric"></div>
+      <label class="f" for="save">Savings goals <span class="sub">trips, gifts, emergency fund</span></label>
+      <div class="money"><span>$</span><input id="save" type="number" min="0" step="10" inputmode="numeric"></div>
+      <label class="f" for="guilt">Guilt-free spending <span class="sub">eating out, fun, shopping</span></label>
+      <div class="money"><span>$</span><input id="guilt" type="number" min="0" step="10" inputmode="numeric"></div>
+      <div class="leftover" id="leftover" aria-live="polite"></div>
+    </div>
+    <div class="bars" id="bars" aria-live="polite"></div>
+  </div>
+  <div class="row" style="margin-top:28px"><button class="btn ghost" data-go="1">Back</button><button class="btn" data-go="3">Next: the checklist</button></div>
+</section>
+
+<section class="step" id="s3">
+  <h2 id="s3title">Go through the checklist</h2>
+  <p class="hint">For each item, choose <b>Done</b>, pick a <b>month</b> to do it, or choose <b>Not for me now</b>. Some items will not fit everyone's situation, and that's okay.</p>
+  <div class="progress"><span id="ptext">0 of 0 answered</span><div class="pbar"><i id="pfill"></i></div></div>
+  <div id="checklist"></div>
+  <div class="row" style="margin-top:24px"><button class="btn ghost" data-go="2">Back</button><button class="btn" data-go="4">See my action plan</button></div>
+</section>
+
+<section class="step" id="s4">
+  <div class="print-head"><b>Annual Money Check-Up · Action Plan</b> · Personal Finance, Week 9 · Approach International Student Center</div>
+  <h2 id="s4title">My action plan</h2>
+  <p class="hint no-print">Add your reasons, then print or copy this page. Keep it for your Week 11 final project.</p>
+  <div class="plan-grid">
+    <div>
+      <h3 style="margin-bottom:8px">Spending plan snapshot</h3>
+      <table class="sumtable" id="sumtable"></table>
+      <h3 style="margin:24px 0 8px">Why I want more <span class="sub">(street-level reason)</span></h3>
+      <textarea id="why" placeholder="e.g., I want to visit my family every summer without using a credit card."></textarea>
+      <h3 style="margin:20px 0 8px">The first step I'll take</h3>
+      <textarea id="first" placeholder="e.g., In December, I will call my phone company and ask for a cheaper plan."></textarea>
+    </div>
+    <div>
+      <h3 style="margin-bottom:8px">My calendar</h3>
+      <div id="calendar"></div>
+      <h3 style="margin:20px 0 8px">Already done</h3>
+      <ul class="donelist" id="donelist"></ul>
+    </div>
+  </div>
+  <div class="row no-print" style="margin-top:28px">
+    <button class="btn ghost" data-go="3">Back</button>
+    <button class="btn" id="print">Print / save as PDF</button>
+    <button class="btn ghost" id="copy">Copy as text</button>
+    <button class="btn ghost" id="reset">Start over</button>
+  </div>
+</section>
+</main>
+<footer>Copyright © 2026 Approach International Student Center, Inc. · General financial education, not personal financial, tax, or legal advice.</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const PERSONAS = {
+  ana:   {name:"Ana",   info:"Age 29 · takes home $3,200/month", note:"Pays for 4 streaming services and a gym she almost never uses.", income:3200, fixed:2050, invest:160, save:190, guilt:800},
+  kenji: {name:"Kenji", info:"Age 34 · takes home $4,500/month", note:"Orders food delivery 4–5 times a week. Has had the same phone plan for 6 years.", income:4500, fixed:2500, invest:300, save:300, guilt:1400},
+  sofia: {name:"Sofia", info:"Age 41 · takes home $2,600/month", note:"Pays a $12 monthly bank fee and $95 for a storage unit she rarely visits.", income:2600, fixed:1700, invest:0, save:260, guilt:640}
+};
+const RANGES = [
+  {key:"fixed",  label:"Fixed costs",         lo:50, hi:60},
+  {key:"invest", label:"Investments",         lo:10, hi:null},
+  {key:"save",   label:"Savings goals",       lo:5,  hi:10},
+  {key:"guilt",  label:"Guilt-free spending", lo:20, hi:35}
+];
+const SECTIONS = [
+  {id:"csp", title:"Evaluate the spending plan", time:"about 3 hours", items:[
+    ["Compare the four categories with the guidelines (Step 2).", "A Big Win toward a Rich Life."],
+    ["Review subscriptions and cancel the ones not being used.", ""],
+    ["Renegotiate the cable and internet bills.", ""],
+    ["Revisit savings goals. Are they accurate? Is money going to them?", ""],
+    ["If fixed costs are too high: look for cheaper housing or ways to earn more.", ""],
+    ["If investing is under 10%: move money from guilt-free spending to investments.", ""]
+  ]},
+  {id:"fees", title:"Negotiate fees", time:"about 2 hours", items:[
+    ["Cell phone bill", "Ask for a cheaper plan or a loyalty discount."],
+    ["Car insurance", "Compare quotes, then ask for a better rate."],
+    ["Cable and internet", "Ask about current promotions."],
+    ["Bank fees", "Ask the bank to waive them, or switch to a no-fee account."]
+  ]},
+  {id:"inv", title:"Investments", time:"about 2 hours", items:[
+    ["401(k): check the contribution amount, that the money is invested, and that it's in the right fund(s).", "Only if you have a 401(k) through work."],
+    ["Roth IRA: check the contribution amount, that the money is invested, and that it's in the right fund(s).", "Rules depend on income and tax situation."],
+    ["Use every tax-advantaged account available.", ""]
+  ]},
+  {id:"debt", title:"Debt", time:"about 2 hours", items:[
+    ["Revisit the debt payoff plan. Is it on track? Can any debt be paid off sooner?", ""],
+    ["Check the credit report and credit score.", "Free at annualcreditreport.com"],
+    ["Call the credit card company and ask for a lower APR.", ""]
+  ]},
+  {id:"cc", title:"Credit cards", time:"about 1 hour", items:[
+    ["Make a plan to use credit card points before they expire.", ""],
+    ["Call and ask what other perks the card offers.", ""],
+    ["Check for unnecessary fees and try to negotiate them down.", ""]
+  ]},
+  {id:"earn", title:"Earn more", time:"ongoing", items:[
+    ["Negotiate a raise.", "Only if you have a job where this applies."],
+    ["Find a way to make money on the side.", "Check what is allowed for your situation first."]
+  ]},
+  {id:"other", title:"Other", time:"as needed", items:[
+    ["Review insurance needs, such as renters insurance and life insurance.", ""],
+    ["If someone depends on this income, create a will.", ""]
+  ]}
+];
+const MONTHS = (()=>{const names=["January","February","March","April","May","June","July","August","September","October","November","December"];const out=[];const d=new Date();let m=d.getMonth(),y=d.getFullYear();for(let i=0;i<12;i++){out.push(names[m]+" "+y);m++;if(m>11){m=0;y++;}}return out;})();
+const KEY="approach-pf-checkup-v1";
+let state = {mode:null, persona:null, nums:{income:"",fixed:"",invest:"",save:"",guilt:""}, answers:{}, why:"", first:""};
+
+function load(){try{const s=localStorage.getItem(KEY);if(s)state=Object.assign(state,JSON.parse(s));}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const fmt=n=>"$"+Math.round(n).toLocaleString("en-US");
+function who(){return state.mode==="persona"&&state.persona?PERSONAS[state.persona].name:null}
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");setTimeout(()=>el.classList.remove("on"),1800)}
+
+/* Navigation */
+function go(n){
+  if(n>1 && !ready()) return;
+  $$("section.step").forEach(s=>s.classList.remove("on"));
+  $("#s"+n).classList.add("on");
+  $$("nav.steps button").forEach(b=>b.setAttribute("aria-current", b.dataset.go==String(n)));
+  if(n==2) renderBars();
+  if(n==3) renderChecklist();
+  if(n==4) renderPlan();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function ready(){return state.mode==="own" || (state.mode==="persona" && state.persona)}
+function updateNav(){ $$("nav.steps button").forEach(b=>{ if(b.dataset.go!=="1") b.disabled=!ready(); }); $("#start").disabled=!ready(); }
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b&&!b.disabled)go(+b.dataset.go)});
+
+/* Step 1 */
+function renderPersonas(){
+  $("#personas").innerHTML = Object.entries(PERSONAS).map(([k,p])=>
+    `<button class="persona" data-p="${k}" aria-pressed="${state.persona===k}"><b>${p.name}</b><small>${p.info}</small><span>${p.note}</span></button>`).join("");
+}
+function setMode(m){
+  state.mode=m;
+  $$(".mode").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===m));
+  $("#personas").classList.toggle("on",m==="persona");
+  $("#fictnote").hidden = m!=="persona";
+  if(m==="own"){state.persona=null; if(state._fromPersona){state.nums={income:"",fixed:"",invest:"",save:"",guilt:""};state._fromPersona=false;}}
+  renderPersonas(); updateNav(); titles(); save();
+}
+$$(".mode").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
+$("#personas").addEventListener("click",e=>{
+  const b=e.target.closest(".persona"); if(!b)return;
+  const p=PERSONAS[b.dataset.p]; state.persona=b.dataset.p; state._fromPersona=true;
+  state.nums={income:p.income,fixed:p.fixed,invest:p.invest,save:p.save,guilt:p.guilt};
+  renderPersonas(); fillInputs(); updateNav(); titles(); save();
+});
+$("#start").addEventListener("click",()=>go(2));
+function titles(){
+  const w=who();
+  $("#s2title").textContent = w? `Evaluate ${w}'s Conscious Spending Plan` : "Evaluate my Conscious Spending Plan";
+  $("#s3title").textContent = w? `Go through the checklist for ${w}` : "Go through my checklist";
+  $("#s4title").textContent = w? `${w}'s action plan` : "My action plan";
+  $("#why").placeholder = w? `Why might ${w} want more money? Make it concrete.` : "e.g., I want to visit my family every summer without using a credit card.";
+}
+
+/* Step 2 */
+function fillInputs(){ ["income","fixed","invest","save","guilt"].forEach(k=>$("#"+k).value=state.nums[k]); }
+["income","fixed","invest","save","guilt"].forEach(k=>$("#"+k).addEventListener("input",e=>{state.nums[k]=e.target.value;renderBars();save();}));
+function num(k){const v=parseFloat(state.nums[k]);return isNaN(v)?0:v}
+function statusOf(r,pct,inc){
+  if(!inc) return ["na","Add take-home pay"];
+  if(pct<r.lo) return ["lo","Lower than guideline"];
+  if(r.hi!==null && pct>r.hi) return ["hi","Higher than guideline"];
+  return ["ok","On track"];
+}
+function renderBars(){
+  const inc=num("income");
+  $("#bars").innerHTML = RANGES.map(r=>{
+    const v=num(r.key), pct=inc? v/inc*100 : 0, [cls,txt]=statusOf(r,pct,inc);
+    const zl=r.lo, zr=(r.hi===null?100:r.hi);
+    return `<div class="bar"><h4><span>${r.label}</span><span class="pct">${inc?pct.toFixed(0)+"%":"—"}</span></h4>
+      <div class="track" role="img" aria-label="${r.label}: ${inc?pct.toFixed(0):0} percent. Guideline ${r.lo}${r.hi===null?"% or more":"–"+r.hi+"%"}">
+        <div class="zone" style="left:${zl}%;width:${zr-zl}%"></div><div class="fill" style="width:${Math.min(pct,100)}%"></div></div>
+      <div class="meta"><span>Guideline: ${r.lo}${r.hi===null?"% or more":"–"+r.hi+"%"} · ${fmt(v)}/month</span><span class="tag ${cls}">${txt}</span></div></div>`;
+  }).join("");
+  const total=RANGES.reduce((s,r)=>s+num(r.key),0), diff=inc-total, el=$("#leftover");
+  if(!inc){el.className="leftover warn";el.textContent="Enter monthly take-home pay to start.";}
+  else if(Math.abs(diff)<1){el.className="leftover ok";el.textContent="Every dollar has a job.";}
+  else if(diff>0){el.className="leftover warn";el.textContent=`${fmt(diff)} has no category yet.`;}
+  else {el.className="leftover warn";el.textContent=`The plan is ${fmt(-diff)} over the take-home pay.`;}
+}
+
+/* Step 3 */
+function itemId(s,i){return s+"-"+i}
+function renderChecklist(){
+  $("#checklist").innerHTML = SECTIONS.map(sec=>`<div class="sec"><header><h3>${sec.title}</h3><span class="time">${sec.time}</span></header>`+
+    sec.items.map(([t,why],i)=>{
+      const id=itemId(sec.id,i), a=state.answers[id]||{};
+      const opts=MONTHS.map(m=>`<option ${a.month===m?"selected":""}>${m}</option>`).join("");
+      return `<div class="item" data-id="${id}"><p>${t}${why?`<span class="why">${why}</span>`:""}</p>
+        <div class="choice" role="group" aria-label="${t}">
+          <button class="done" data-c="done" aria-pressed="${a.c==="done"}">Done</button>
+          <button class="plan" data-c="plan" aria-pressed="${a.c==="plan"}">Plan it</button>
+          ${a.c==="plan"?`<select aria-label="Month">${opts}</select>`:""}
+          <button class="skip" data-c="skip" aria-pressed="${a.c==="skip"}">Not for me now</button>
+        </div></div>`;}).join("")+`</div>`).join("");
+  progress();
+}
+$("#checklist").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-c]"); if(!b)return;
+  const id=b.closest(".item").dataset.id, cur=state.answers[id]||{};
+  if(cur.c===b.dataset.c){delete state.answers[id];}
+  else state.answers[id]={c:b.dataset.c, month: b.dataset.c==="plan"?(cur.month||MONTHS[0]):undefined};
+  save(); renderChecklist();
+  const again=document.querySelector(`.item[data-id="${id}"] [data-c="${b.dataset.c}"]`); if(again) again.focus();
+});
+$("#checklist").addEventListener("change",e=>{
+  if(e.target.tagName!=="SELECT")return;
+  const id=e.target.closest(".item").dataset.id; state.answers[id].month=e.target.value; save(); progress();
+});
+function progress(){
+  const total=SECTIONS.reduce((s,x)=>s+x.items.length,0), n=Object.keys(state.answers).length;
+  $("#ptext").textContent=`${n} of ${total} answered`; $("#pfill").style.width=(n/total*100)+"%";
+}
+
+/* Step 4 */
+function lookup(id){const [s,i]=id.split("-");const sec=SECTIONS.find(x=>x.id===s);return {sec:sec.title,text:sec.items[+i][0]}}
+function renderPlan(){
+  const inc=num("income");
+  $("#sumtable").innerHTML = `<tr><th>Category</th><th>Monthly</th><th>%</th><th>Status</th></tr>`+
+    RANGES.map(r=>{const v=num(r.key),p=inc?v/inc*100:0;const [c,t]=statusOf(r,p,inc);return `<tr><td>${r.label}</td><td>${fmt(v)}</td><td>${inc?p.toFixed(0)+"%":"—"}</td><td><span class="tag ${c}">${t}</span></td></tr>`}).join("")+
+    `<tr><td><b>Take-home pay</b></td><td><b>${fmt(inc)}</b></td><td></td><td></td></tr>`;
+  const plans=Object.entries(state.answers).filter(([,a])=>a.c==="plan");
+  const byMonth={}; plans.forEach(([id,a])=>{(byMonth[a.month]=byMonth[a.month]||[]).push(lookup(id))});
+  const months=MONTHS.filter(m=>byMonth[m]);
+  $("#calendar").innerHTML = months.length? months.map(m=>`<div class="month"><h4>${m}</h4><ul>${byMonth[m].map(x=>`<li>${x.text} <span class="sub">(${x.sec})</span></li>`).join("")}</ul></div>`).join("")
+    : `<p class="empty">No planned items yet. Go back to the checklist and choose "Plan it" for a few items.</p>`;
+  const done=Object.entries(state.answers).filter(([,a])=>a.c==="done").map(([id])=>lookup(id));
+  $("#donelist").innerHTML = done.length? done.map(x=>`<li>${x.text}</li>`).join("") : `<li class="empty">Nothing marked as done yet.</li>`;
+  $("#why").value=state.why||""; $("#first").value=state.first||"";
+}
+$("#why").addEventListener("input",e=>{state.why=e.target.value;save()});
+$("#first").addEventListener("input",e=>{state.first=e.target.value;save()});
+$("#print").addEventListener("click",()=>window.print());
+$("#copy").addEventListener("click",()=>{
+  const inc=num("income"), w=who();
+  let t=`ANNUAL MONEY CHECK-UP – ${w? w+"'s action plan (fictional persona)":"My action plan"}\n\nSPENDING PLAN\n`;
+  RANGES.forEach(r=>{const v=num(r.key);t+=`- ${r.label}: ${fmt(v)} (${inc?(v/inc*100).toFixed(0):0}%; guideline ${r.lo}${r.hi===null?"%+":"–"+r.hi+"%"})\n`});
+  t+=`- Take-home pay: ${fmt(inc)}\n\nCALENDAR\n`;
+  const plans=Object.entries(state.answers).filter(([,a])=>a.c==="plan");
+  MONTHS.forEach(m=>{const its=plans.filter(([,a])=>a.month===m);if(its.length){t+=`${m}\n`;its.forEach(([id])=>t+=`  - ${lookup(id).text}\n`)}});
+  const done=Object.entries(state.answers).filter(([,a])=>a.c==="done");
+  if(done.length){t+=`\nALREADY DONE\n`;done.forEach(([id])=>t+=`- ${lookup(id).text}\n`)}
+  t+=`\nWHY I WANT MORE: ${state.why||""}\nFIRST STEP: ${state.first||""}\n`;
+  const ok=()=>toast("Copied. Paste it into your final project notes.");
+  if(navigator.clipboard) navigator.clipboard.writeText(t).then(ok,()=>fallbackCopy(t,ok)); else fallbackCopy(t,ok);
+});
+function fallbackCopy(t,ok){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok()}catch(e){}ta.remove()}
+$("#reset").addEventListener("click",()=>{
+  if(!confirm("Clear everything and start over?"))return;
+  try{localStorage.removeItem(KEY)}catch(e){}
+  state={mode:null,persona:null,nums:{income:"",fixed:"",invest:"",save:"",guilt:""},answers:{},why:"",first:""};
+  $$(".mode").forEach(b=>b.setAttribute("aria-pressed","false")); $("#personas").classList.remove("on"); $("#fictnote").hidden=true;
+  fillInputs(); updateNav(); titles(); go(1);
+});
+
+/* Init */
+load(); renderPersonas(); fillInputs(); titles(); updateNav();
+if(state.mode){ $$(".mode").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===state.mode)); $("#personas").classList.toggle("on",state.mode==="persona"); $("#fictnote").hidden=state.mode!=="persona"; }
+</script>
+</body>
+</html>
