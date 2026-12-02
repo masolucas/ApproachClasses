@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pitch Battle · Week 9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a confident game-show board in ApproachUSA navy and gold, readable on a laptop during a Zoom class.
+   IDEA: a proposal "pitch" being judged section by section.
+   PICTURE: the question card itself, large, with five section icons as the visual code (dual coding).
+   COLOUR and TYPE: navy ground, gold accent, warm white text; Cambria headlines, Montserrat UI.
+   LAYOUT: one centered column, one question at a time. */
+:root{color-scheme:dark;--navy:#0C2340;--deep:#081629;--navyL:#143865;--gold:#AE9142;--goldB:#D39F10;--warm:#EFE9D9;--mut:#A9B3C2;--ok:#3FB618;--bad:#E05A4B;--card:#11294a;--line:#2a4670}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--navy);color:var(--warm);font:17px/1.5 Montserrat,Calibri,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,.serif{font-family:Cambria,Georgia,"Times New Roman",serif;font-weight:400;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:10px;min-height:44px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--goldB);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px)}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.mono{width:38px;height:38px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;font:italic 700 20px Cambria,Georgia,serif;color:var(--gold);flex:none}
+.top small{display:block;color:var(--gold);font-weight:600;font-size:13px}
+.top span{color:var(--mut);font-size:13px}
+.gold{color:var(--gold)}.it{font-style:italic}
+.btn{background:var(--gold);color:var(--deep);border:0;padding:10px 20px;font-weight:700}
+.btn:hover{background:var(--goldB)}
+.ghost{background:transparent;border:1.5px solid var(--line);padding:8px 16px;font-weight:600}
+.ghost:hover{border-color:var(--gold)}
+.hide{display:none!important}
+/* home */
+.hero h1{font-size:clamp(44px,7vw,84px);line-height:1.02;letter-spacing:-1px}
+.hero p{max-width:60ch;color:var(--warm);font-size:18px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:26px}
+.mode{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:22px;text-align:left;display:flex;flex-direction:column;gap:8px}
+.mode:hover{border-color:var(--gold)}
+.mode h2{font-size:30px}.mode p{margin:0;color:var(--mut);font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.sec{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px;font-size:14px;font-weight:600}
+.sec svg{width:24px;height:24px}
+/* question card */
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;margin-bottom:14px}
+.pips{display:flex;gap:4px;flex-wrap:wrap}
+.pip{width:14px;height:6px;border-radius:3px;background:var(--line)}
+.pip.ok{background:var(--ok)}.pip.no{background:var(--bad)}.pip.now{background:var(--gold)}
+.tag{font-size:13px;font-weight:700;color:var(--deep);background:var(--gold);border-radius:999px;padding:3px 12px}
+.tag.rec{background:var(--warm)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,34px)}
+.q{font-size:clamp(24px,3.2vw,38px);line-height:1.15;text-wrap:balance}
+.quote{margin:16px 0 0;border-left:4px solid var(--gold);padding:8px 16px;font:italic clamp(19px,2.2vw,26px)/1.35 Cambria,Georgia,serif;color:#fff}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px;margin-top:22px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;background:var(--deep);border:2px solid var(--line);padding:14px 16px;font-size:clamp(16px,1.7vw,21px)}
+.opt:hover:not([disabled]){border-color:var(--gold)}
+.opt b{flex:none;width:38px;height:38px;border-radius:8px;display:grid;place-items:center;background:var(--navyL);color:var(--gold);font-size:18px}
+.opt.right{border-color:var(--ok);background:#173d1c}.opt.right b{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:#4a1c1c}.opt.wrong b{background:var(--bad);color:#fff}
+.opt[disabled]{cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--deep);border:2px solid var(--line);padding:8px 14px;font-weight:600}
+.chip svg{width:22px;height:22px}.chip[disabled]{opacity:.3}
+.seq{min-height:56px;margin-top:14px;border:2px dashed var(--line);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seq .chip{border-color:var(--gold)}
+.fb{margin-top:18px;border-radius:12px;padding:14px 18px;font-size:16px;border:2px solid}
+.fb.ok{border-color:var(--ok)}.fb.no{border-color:var(--bad)}
+.fb strong{display:block;font-size:18px;margin-bottom:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.result h2{font-size:clamp(40px,6vw,72px);line-height:1.05}
+.review{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.review li{border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;font-size:15px}
+.review li em{color:var(--gold);font-style:normal;font-weight:700}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="mono">A</div><div><small>EXPOSITORY WRITING WITH AI</small><span>Week 9 · Proposals &amp; Reports</span></div></div>
+
+  <section id="home" class="hero">
+    <h1>Pitch <span class="it gold">Battle.</span></h1>
+    <p>Can you build a proposal that gets a “yes”? Answer 18 questions about proposals and reports, with some review from Weeks 5, 7, and 8.</p>
+    <div class="modes">
+      <button class="mode" id="goSolo"><h2>Solo <span class="it gold">mode</span></h2><p>Play on your own. 18 questions. Get instant feedback and a review list at the end. When you finish, type <b>DONE + your score</b> in the Zoom chat.</p></button>
+    </div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section id="solo" class="hide"></section>
+</div>
+
+<script>
+{
+const ICON={
+ Problem:'<svg viewBox="0 0 24 24" fill="none" stroke="#D39F10" stroke-width="2" stroke-linejoin="round"><path d="M12 3 2 21h20Z"/><path d="M12 10v5M12 18v.5"/></svg>',
+ Solution:'<svg viewBox="0 0 24 24" fill="none" stroke="#D39F10" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3Z"/></svg>',
+ Evidence:'<svg viewBox="0 0 24 24" fill="none" stroke="#D39F10" stroke-width="2" stroke-linecap="round"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/></svg>',
+ Resources:'<svg viewBox="0 0 24 24" fill="none" stroke="#D39F10" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>',
+ Action:'<svg viewBox="0 0 24 24" fill="none" stroke="#D39F10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg>'
+};
+const SECS=['Problem','Solution','Evidence','Resources','Action'];
+const SECMC=['Problem','Solution','Evidence','Resources','Action'];
+
+/* SOLO: 18 items, 5 recycled (W5, W7, W8) */
+const SOLO=[
+ {t:'W9',p:'Which proposal section is this sentence from?',q:'“Currently, new employees wait an average of nine days for laptop access.”',o:SECMC,a:0,w:'“Currently” + a fact about what is wrong now = the Problem section.'},
+ {t:'W9',p:'Which proposal section is this sentence from?',q:'“The estimated cost is $1,200, and setup would take about two weeks.”',o:SECMC,a:3,w:'Cost and time are Resources: what the reader must give to say “yes.”'},
+ {t:'W9',p:'Which proposal section is this sentence from?',q:'“We ask for approval by March 15 so the pilot can begin in April.”',o:SECMC,a:4,w:'A request with a deadline is the Action (call to action). It tells the reader exactly what to do next.'},
+ {t:'W9',type:'order',p:'Put the five proposal sections in the correct order.',o:['Evidence','Action','Problem','Resources','Solution'],a:['Problem','Solution','Evidence','Resources','Action'],w:'Problem → Solution → Evidence → Resources → Action. First show the need, then the fix, then prove it, then the cost, then ask.'},
+ {t:'W9',p:'Proposal or report?',q:'“The purpose of this document is to summarize customer complaints from the last quarter.”',o:['Proposal','Report'],a:1,w:'A report informs about what happened or what is true now. “Summarize … from the last quarter” looks back.'},
+ {t:'W9',p:'Proposal or report?',q:'“We propose replacing paper timesheets with a free online tool.”',o:['Proposal','Report'],a:0,w:'A proposal asks the reader to approve a future change. “We propose …” is the signal.'},
+ {t:'W9',p:'Choose the correct phrase.',q:'“Based on these findings, we ___ that the office switch to a weekly cleaning schedule.”',o:['recommend','are recommending to','suggest to','advice'],a:0,w:'The chunk is “recommend that + subject + base verb”: we recommend that the office switch …'},
+ {t:'W9',p:'Which opening is the strongest for a proposal?',o:['“Hi, I have an idea I want to share.”','“Scheduling is something many companies think about.”','“I think maybe we could change something.”','“Our team loses about five hours a week to manual scheduling. This proposal offers a free solution.”'],a:3,w:'A strong opening names a specific problem, gives a number, and promises a solution, all in two sentences.'},
+ {t:'W9',p:'Which prediction sounds the most professional?',o:['“This will 100% fix every delay.”','“This fixes everything.”','“This would likely reduce delays by about 20%.”','“Delays will surely disappear.”'],a:2,w:'Professional writers hedge predictions: would likely, about, could. Overpromising damages trust.'},
+ {t:'W9',p:'Which is the strongest evidence for a proposal?',o:['“I personally feel the system is slow.”','“Everyone knows the system is slow.”','“In a survey of 40 staff members, 31 said the system slows their work.”','“An AI chatbot said the system is slow.”'],a:2,w:'Specific numbers from a real source are the strongest evidence. Feelings and “everyone knows” are not evidence.'},
+ {t:'W9',p:'Which order fits a short report?',o:['Findings → Purpose → Recommendations → Conclusions','Recommendations → Purpose → Findings → Conclusions','Purpose → Recommendations → Findings → Conclusions','Purpose → Findings → Conclusions → Recommendations'],a:3,w:'Report order: why you wrote it (Purpose), what you found (Findings), what it means (Conclusions), what to do (Recommendations).'},
+ {t:'W9',p:'AI ethics: AI-assisted or AI-generated?',q:'You asked Claude for feedback on your Evidence section, then you rewrote the section yourself.',o:['AI-assisted: note it in your AI log','AI-generated: you cannot use it','No AI was used, so no note is needed'],a:0,w:'AI gave feedback; you did the writing. That is AI-assisted revision. Still disclose it in your log.'},
+ {t:'W9',p:'AI ethics: AI-assisted or AI-generated?',q:'You pasted Claude’s full proposal into your document and changed two words.',o:['AI-assisted: fine to submit as your own','It is your writing because you changed two words','AI-generated: it is not your writing, so you must disclose it and should not submit it as yours'],a:2,w:'Changing two words does not make the text yours. This is AI-generated content.'},
+ {t:'W8 review',p:'Claude gives you a statistic and a source for your proposal. What do you do first?',o:['Check that the source exists and really says that, using an independent search','Copy it into your proposal','Ask Claude if it is sure','Delete the source and keep the number'],a:0,w:'Week 8: AI can invent sources. Verify the information with an independent source before you use it.'},
+ {t:'W8 review',p:'Which is a good paraphrase?',q:'Original: “Remote workers reported higher job satisfaction than office workers.”',o:['“Remote workers reported higher job satisfaction than office-based workers.”','“Remote workers are happy.”','“Remote workers reported more job satisfaction than office workers.”','“People who work from home said they were more satisfied with their jobs than people who work in an office.”'],a:3,w:'A real paraphrase changes the words and the structure but keeps the full meaning.'},
+ {t:'W7 review',p:'Which email opening is best when you send a proposal to your manager?',o:['“Hey boss!”','“So, about that thing we talked about…”','“I am writing to propose a small change to our scheduling process.”','“Quick one!!”'],a:2,w:'Week 7: “I am writing to …” is a clear, semi-formal opening that states the purpose right away.'},
+ {t:'W7 review',p:'Which subject line is the clearest?',o:['“Proposal: free scheduling tool (decision needed by Mar 15)”','“Idea”','“Hello!!!”','“Please read this”'],a:0,w:'A good subject line names the topic and any action or deadline.'},
+ {t:'W5 review',p:'Claude suggests replacing your specific example (“31 of 40 staff”) with a general sentence (“many people agree”). What should you do?',o:['Accept it, because AI is usually right','Delete the whole paragraph','Ask AI to rewrite everything','Reject it, because your specific number is stronger evidence'],a:3,w:'Week 5: accept, modify, or reject, with a reason. Here the original is stronger, so reject the suggestion and note why.'}
+];
+
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L='ABCDE';
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const views=['home','solo'];
+function view(v){views.forEach(x=>$('#'+x).classList.toggle('hide',x!==v));window.scrollTo(0,0)}
+$('#legend').innerHTML=SECS.map(s=>`<span class="sec">${ICON[s]}${s}</span>`).join('');
+document.addEventListener('click',e=>{if(e.target.closest('[data-home]'))view('home')});
+
+/* ---------- SOLO ---------- */
+let si=0,res=[],seq=[];
+function startSolo(){si=0;res=[];view('solo');drawSolo()}
+function pips(n,i,r){return Array.from({length:n},(_,k)=>`<span class="pip ${r[k]===true?'ok':r[k]===false?'no':k===i?'now':''}"></span>`).join('')}
+function tagHtml(it){return `<span class="tag ${it.t==='W9'?'':'rec'}">${it.t==='W9'?'Week 9':esc(it.t)}</span>`}
+function drawSolo(){
+ const it=SOLO[si];seq=[];
+ let body;
+ if(it.type==='order'){
+  body=`<div class="chips" id="pool">${it.o.map((s,k)=>`<button class="chip" data-c="${k}">${ICON[s]}${s}</button>`).join('')}</div>
+  <div class="seq" id="seq"><span class="steps">Click the sections in order…</span></div>
+  <div class="row"><button class="btn" id="chk">Check</button><button class="ghost" id="rst">Reset</button></div>`;
+ }else{
+  body=`<div class="opts">${it.o.map((o,k)=>`<button class="opt" data-k="${k}"><b>${L[k]}</b><span>${ICON[o]?ICON[o].replace('<svg','<svg width="22" height="22"')+' ':''}${esc(o)}</span></button>`).join('')}</div>`;
+ }
+ $('#solo').innerHTML=`<div class="bar"><div class="pips">${pips(SOLO.length,si,res)}</div><div>${tagHtml(it)} <span class="steps">Question ${si+1} of ${SOLO.length}</span></div></div>
+ <div class="card"><h2 class="q">${esc(it.p)}</h2>${it.q?`<p class="quote">${esc(it.q)}</p>`:''}${body}<div id="fb"></div></div>
+ <div class="row"><button class="ghost" data-home>Quit</button></div>`;
+ if(it.type==='order'){
+  $('#pool').onclick=e=>{const b=e.target.closest('.chip');if(!b||b.disabled)return;b.disabled=true;seq.push(it.o[+b.dataset.c]);$('#seq').innerHTML=seq.map(s=>`<span class="chip">${ICON[s]}${s}</span>`).join('')};
+  $('#rst').onclick=()=>drawSolo();
+  $('#chk').onclick=()=>{if(seq.length<5){$('#fb').innerHTML='<div class="fb no">Place all five sections first.</div>';return}
+   const ok=seq.join()===it.a.join();finish(ok,ok?'':'Correct order: '+it.a.join(' → ')+'.');$('#chk').disabled=true;$('#rst').disabled=true};
+ }else{
+  $('#solo .opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const k=+b.dataset.k;
+   document.querySelectorAll('#solo .opt').forEach((x,j)=>{x.disabled=true;if(j===it.a)x.classList.add('right');else if(j===k)x.classList.add('wrong')});
+   finish(k===it.a,'')};
+ }
+}
+function finish(ok,extra){
+ const it=SOLO[si];res[si]=ok;
+ $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><strong>${ok?'Correct!':'Not quite.'}</strong>${esc(extra?extra+' ':'')}${esc(it.w)}</div>
+ <div class="row"><button class="btn" id="nx">${si<SOLO.length-1?'Next question':'See my score'}</button></div>`;
+ $('#nx').focus();$('#nx').onclick=()=>{si++;si<SOLO.length?drawSolo():soloEnd()};
+}
+function soloEnd(){
+ const n=res.filter(Boolean).length,miss=SOLO.map((it,k)=>[it,k]).filter(([,k])=>!res[k]);
+ const msg=n>=16?'Proposal pro!':n>=12?'Strong pitch!':n>=8?'Good start.':'Keep practicing.';
+ $('#solo').innerHTML=`<div class="card result"><p class="steps">Your score</p><h2>${n} <span class="it gold">/ ${SOLO.length}</span></h2><p class="q" style="font-size:26px;margin-top:8px">${msg}</p>
+ <p>Type <b>DONE ${n}/${SOLO.length}</b> in the Zoom chat.</p>
+ ${miss.length?`<h3 style="font-size:24px;margin-top:20px">Review these</h3><ul class="review">${miss.map(([it])=>`<li><em>${it.t==='W9'?'Week 9':esc(it.t)}</em> · ${esc(it.p)} ${it.q?'<br>'+esc(it.q):''}<br><span class="gold">→</span> ${esc(it.w)}</li>`).join('')}</ul>`:'<p class="gold">Perfect score: nothing to review!</p>'}
+ <div class="row"><button class="btn" id="again">Play again</button><button class="ghost" data-home>Home</button></div></div>`;
+ $('#again').onclick=startSolo;
+}
+$('#goSolo').onclick=startSolo;
+
+}
+</script>
+</body>
+</html>
