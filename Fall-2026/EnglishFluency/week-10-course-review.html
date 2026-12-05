@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maple Town Quest · English Fluency</title>
+<style>
+:root{
+  --navy:#0C2340; --navy-l:#143865; --gold:#AE9142; --gold-b:#D39F10; --warm:#EFE9D9;
+  --paper:#FFFFFF; --ink:#1A1A1A; --ink-s:#3D3D3D; --muted:#7A7A7A; --sky:#EDF2F9;
+  --teal:#0E6B6B; --teal-s:#D0EDED; --amber:#B45309; --amber-s:#FEF3C7;
+  --green:#26890C; --green-s:#D4EDDA; --red:#C0392B; --red-s:#F8D7DA;
+  --serif:Cambria, Georgia, "Times New Roman", serif; --sans:Calibri, "Segoe UI", system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:var(--serif);background:var(--navy);color:var(--ink);min-height:100%;display:flex;justify-content:center}
+.app{width:100%;max-width:520px;min-height:100vh;background:var(--paper);display:flex;flex-direction:column}
+header{background:var(--navy);color:var(--warm);padding:14px 18px 12px;display:flex;align-items:center;gap:10px;position:relative}
+header .mono{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-style:italic;font-weight:700;font-size:16px;flex:none}
+header .lbl{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--gold)}
+header .sub{font-family:var(--sans);font-size:11px;letter-spacing:.08em;color:var(--warm);opacity:.85}
+header .stars{margin-left:auto;font-family:var(--sans);font-weight:700;color:var(--gold-b);font-size:15px;white-space:nowrap}
+main{flex:1;padding:20px 18px 28px}
+.hidden{display:none!important}
+.eyebrow{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--teal);margin-bottom:6px}
+h1{font-weight:400;font-size:34px;line-height:1.1;color:var(--navy);letter-spacing:-.5px}
+h1 em{color:var(--gold)}
+h2{font-weight:400;font-size:26px;color:var(--navy);line-height:1.15}
+h2 em{color:var(--teal)}
+p.lead{font-style:italic;color:var(--ink-s);font-size:17px;margin:10px 0 18px;line-height:1.4}
+label{font-family:var(--sans);font-weight:700;font-size:13px;letter-spacing:.12em;color:var(--navy);display:block;margin-bottom:6px}
+input[type=text]{width:100%;font:inherit;font-size:20px;padding:12px 14px;border:2px solid var(--navy);border-radius:10px;outline:none}
+input[type=text]:focus{border-color:var(--gold)}
+button{font:inherit;cursor:pointer;border:none}
+.primary{display:block;width:100%;margin-top:16px;background:var(--navy);color:var(--warm);font-size:19px;padding:14px;border-radius:12px;border-bottom:3px solid var(--gold)}
+.primary:disabled{opacity:.4}
+.ghost{background:none;color:var(--navy);font-family:var(--sans);font-weight:700;font-size:14px;letter-spacing:.06em;padding:10px 4px;text-decoration:underline}
+/* map */
+.mapwrap{margin:6px -6px 10px;border-radius:14px;overflow:hidden;border:2px solid var(--navy)}
+svg.map{display:block;width:100%;height:auto;background:#fff}
+svg .road{fill:#E4E4E4}
+svg .rname{font-family:var(--sans);font-weight:700;font-size:13px;fill:var(--navy);letter-spacing:1px}
+svg .bld{fill:#fff;stroke:#9aa7b8;stroke-width:2}
+svg .bname{font-family:var(--sans);font-size:12px;fill:#7a8797}
+svg .spot{cursor:pointer}
+svg .spot rect{fill:#fff;stroke:var(--navy);stroke-width:3}
+svg .spot .em{font-size:24px}
+svg .spot .nm{font-family:var(--sans);font-weight:700;font-size:13px;fill:var(--navy)}
+svg .spot .st{font-family:var(--sans);font-size:14px;fill:var(--gold);font-weight:700}
+svg .spot:hover rect,svg .spot:focus rect{stroke:var(--gold);stroke-width:4}
+svg .spot.done rect{stroke:var(--green)}
+svg .spot:focus{outline:none}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.place{display:flex;align-items:center;gap:10px;border:2px solid var(--sky);border-radius:12px;padding:10px;background:#fff;text-align:left;min-height:58px}
+.place .e{font-size:24px}
+.place b{display:block;color:var(--navy);font-size:15px}
+.place small{font-family:var(--sans);color:var(--gold);font-weight:700;font-size:14px;letter-spacing:2px}
+.place.done{border-color:var(--green)}
+.final{grid-column:1/-1;background:var(--navy);border-color:var(--navy);color:var(--warm)}
+.final b{color:var(--warm)} .final small{color:var(--gold-b)}
+.final:disabled{background:#c9ced6;border-color:#c9ced6;color:#fff;cursor:not-allowed}
+.final:disabled b{color:#fff}
+/* quiz */
+.progress{display:flex;justify-content:space-between;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.15em;color:var(--muted);margin-bottom:6px}
+.bar{height:6px;background:var(--sky);border-radius:4px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.qcard{border-left:5px solid var(--teal);padding:2px 0 2px 14px;margin-bottom:16px}
+.qcard .tag{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--teal);margin-bottom:6px}
+.qcard .emoji{font-size:38px;margin-bottom:4px}
+.qcard .q{font-size:22px;line-height:1.3;color:var(--navy)}
+.audio{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
+.chip{background:var(--amber-s);color:var(--amber);font-family:var(--sans);font-weight:700;font-size:15px;padding:10px 14px;border-radius:999px;border:1.5px solid var(--amber)}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;font-size:19px;padding:14px 16px;border-radius:12px;background:#fff;border:2px solid var(--navy);color:var(--ink);transition:transform .08s}
+.opt:active{transform:scale(.98)}
+.opt.right{background:var(--green-s);border-color:var(--green)}
+.opt.wrong{background:var(--red-s);border-color:var(--red)}
+.opt:disabled{cursor:default}
+.order-area{min-height:58px;border:2px dashed var(--gold);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+.order-area:empty::before{content:"Tap the words in order";font-family:var(--sans);color:var(--muted);font-size:14px;padding:6px}
+.bank{display:flex;flex-wrap:wrap;gap:8px}
+.word{font-size:18px;padding:10px 14px;border-radius:10px;background:var(--sky);border:2px solid var(--navy);color:var(--navy)}
+.word.used{visibility:hidden}
+.order-area .word{background:#fff;border-color:var(--gold)}
+.row2{display:flex;gap:10px;margin-top:12px}
+.row2 button{flex:1}
+.small{background:#fff;color:var(--navy);border:2px solid var(--navy);border-radius:12px;padding:12px;font-size:16px}
+.feedback{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:17px;line-height:1.35}
+.feedback.ok{background:var(--green-s);color:#1b5e0a}
+.feedback.no{background:var(--red-s);color:#8e2a1f}
+.feedback b{font-family:var(--sans);letter-spacing:.06em}
+/* results */
+.bigstars{font-size:54px;letter-spacing:6px;color:var(--gold-b);text-align:center;margin:18px 0 6px}
+.bigscore{text-align:center;font-family:var(--sans);font-weight:700;font-size:18px;color:var(--navy)}
+.summary{margin-top:16px;border-top:2px solid var(--navy)}
+.summary div{display:flex;justify-content:space-between;align-items:center;padding:10px 2px;border-bottom:1px solid #ddd;font-size:17px}
+.summary span:last-child{font-family:var(--sans);font-weight:700;color:var(--gold)}
+.cert{border:2px solid var(--gold);border-radius:14px;padding:16px;text-align:center;margin-top:12px}
+.cert .who{font-size:28px;color:var(--navy)}
+.cert .when{font-family:var(--sans);font-size:13px;color:var(--muted);letter-spacing:.1em}
+footer{font-family:var(--sans);font-size:11px;color:var(--muted);text-align:center;padding:12px;border-top:1px solid #eee}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="mono">A</div>
+    <div><div class="lbl">ENGLISH FLUENCY</div><div class="sub">Maple Town Quest · Course Review</div></div>
+    <div class="stars" id="hdrStars"></div>
+  </header>
+
+  <main>
+    <!-- START -->
+    <section id="start">
+      <div class="eyebrow">COURSE REVIEW · WEEKS 1–4 · 7 · 8</div>
+      <h1>Maple Town <em>Quest.</em></h1>
+      <p class="lead">Help Marco on his big day! Visit 5 places in Maple Town. Answer 8 questions in each place and win stars.</p>
+      <label for="name">YOUR NAME</label>
+      <input id="name" type="text" autocomplete="off" maxlength="30" placeholder="Write your name">
+      <button class="primary" id="go" disabled>Start</button>
+    </section>
+
+    <!-- MAP -->
+    <section id="mapScreen" class="hidden">
+      <div class="eyebrow" id="hello">HELLO!</div>
+      <h2>Tap a <em>place.</em></h2>
+      <div class="mapwrap">
+        <svg class="map" viewBox="0 0 480 330" role="img" aria-label="Map of Maple Town">
+          <rect class="road" x="0" y="150" width="480" height="34"/>
+          <rect class="road" x="112" y="0" width="28" height="330"/>
+          <rect class="road" x="262" y="0" width="28" height="330"/>
+          <rect class="road" x="392" y="0" width="28" height="330"/>
+          <text class="rname" x="8" y="172">MAIN ST</text>
+          <text class="rname" x="430" y="172">MAIN</text>
+          <text class="rname" transform="translate(131 318) rotate(-90)">OAK ST</text>
+          <text class="rname" transform="translate(281 318) rotate(-90)">PINE ST</text>
+          <text class="rname" transform="translate(411 318) rotate(-90)">ELM ST</text>
+          <!-- background buildings -->
+          <rect class="bld" x="8" y="196" width="96" height="44" rx="6"/><text class="bname" x="18" y="223">Gas station</text>
+          <rect class="bld" x="196" y="96" width="58" height="46" rx="6"/><text class="bname" x="208" y="123">Café</text>
+          <rect class="bld" x="298" y="96" width="44" height="46" rx="6"/><text class="bname" x="302" y="123">Library</text>
+          <rect class="bld" x="346" y="96" width="40" height="46" rx="6"/><text class="bname" x="350" y="117">Post</text><text class="bname" x="350" y="132">office</text>
+          <rect class="bld" x="426" y="96" width="50" height="46" rx="6"/><text class="bname" x="429" y="123">Hospital</text>
+          <rect class="bld" x="298" y="196" width="44" height="30" rx="6"/><text class="bname" x="302" y="215">Bus</text>
+          <rect class="bld" x="298" y="14" width="88" height="74" rx="8" style="stroke:#26890C"/><text class="bname" x="328" y="56" style="fill:#26890C">Park</text>
+          <!-- clickable spots -->
+          <g class="spot" data-place="market" tabindex="0" role="button" aria-label="Maple Market">
+            <rect x="8" y="64" width="96" height="78" rx="10"/><text class="em" x="42" y="96">🛒</text>
+            <text class="nm" x="56" y="116" text-anchor="middle">Maple Market</text><text class="st" x="56" y="134" text-anchor="middle" data-st="market"></text></g>
+          <g class="spot" data-place="bank" tabindex="0" role="button" aria-label="Maple Bank">
+            <rect x="146" y="64" width="46" height="78" rx="10"/><text class="em" x="155" y="96">🏦</text>
+            <text class="nm" x="169" y="116" text-anchor="middle">Bank</text><text class="st" x="169" y="134" text-anchor="middle" data-st="bank"></text></g>
+          <g class="spot" data-place="school" tabindex="0" role="button" aria-label="Maple School">
+            <rect x="160" y="196" width="94" height="72" rx="10"/><text class="em" x="194" y="226">🏫</text>
+            <text class="nm" x="207" y="244" text-anchor="middle">School</text><text class="st" x="207" y="261" text-anchor="middle" data-st="school"></text></g>
+          <g class="spot" data-place="restaurant" tabindex="0" role="button" aria-label="Restaurant">
+            <rect x="346" y="196" width="76" height="72" rx="10" transform="translate(-0 0)"/><text class="em" x="370" y="226">🍽️</text>
+            <text class="nm" x="384" y="244" text-anchor="middle">Restaurant</text><text class="st" x="384" y="261" text-anchor="middle" data-st="restaurant"></text></g>
+          <g class="spot" data-place="home" tabindex="0" role="button" aria-label="Home, 48 Pine Street">
+            <rect x="160" y="276" width="94" height="50" rx="10"/><text class="em" x="168" y="308">🏠</text>
+            <text class="nm" x="218" y="300" text-anchor="middle">Home</text><text class="st" x="218" y="318" text-anchor="middle" data-st="home"></text></g>
+        </svg>
+      </div>
+      <div class="legend" id="legend"></div>
+      <button class="ghost" id="reset">Start again (new player)</button>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz" class="hidden">
+      <div class="progress"><span id="qPlace">HOME</span><span id="qCount">1 / 8</span></div>
+      <div class="bar"><i id="qBar"></i></div>
+      <div class="qcard">
+        <div class="tag" id="qTag">CHOOSE</div>
+        <div class="emoji" id="qEmoji"></div>
+        <div class="q" id="qText"></div>
+      </div>
+      <div class="audio hidden" id="qAudio">
+        <button class="chip" id="play">🔊 Listen</button>
+        <button class="chip" id="playSlow">🐢 More slowly, please</button>
+      </div>
+      <div class="opts" id="opts"></div>
+      <div id="orderBox" class="hidden">
+        <div class="order-area" id="orderArea"></div>
+        <div class="bank" id="orderBank"></div>
+        <div class="row2"><button class="small" id="orderClear">Clear</button><button class="small" id="orderCheck">Check</button></div>
+      </div>
+      <div class="feedback hidden" id="fb" role="status" aria-live="polite"></div>
+      <button class="primary hidden" id="next">Next</button>
+      <button class="ghost" id="quit">← Back to the map</button>
+    </section>
+
+    <!-- PLACE RESULT -->
+    <section id="result" class="hidden">
+      <div class="eyebrow" id="rPlace">HOME</div>
+      <h2 id="rTitle">Great <em>work!</em></h2>
+      <div class="bigstars" id="rStars"></div>
+      <div class="bigscore" id="rScore"></div>
+      <p class="lead" id="rTip"></p>
+      <button class="primary" id="toMap">Back to the map</button>
+      <button class="ghost" id="retry">Try this place again</button>
+    </section>
+
+    <!-- FINAL RESULT -->
+    <section id="end" class="hidden">
+      <div class="eyebrow">QUEST COMPLETE</div>
+      <h1>Well <em>done!</em></h1>
+      <div class="cert">
+        <div class="when">MAPLE TOWN QUEST</div>
+        <div class="who" id="eName"></div>
+        <div class="bigstars" id="eStars"></div>
+        <div class="bigscore" id="eTotal"></div>
+        <div class="when" id="eDate"></div>
+      </div>
+      <div class="summary" id="eSummary"></div>
+      <p class="lead">Show this screen to your teacher, or take a screenshot. Write your stars on page 18 of your booklet.</p>
+      <button class="primary" id="endMap">Back to the map</button>
+    </section>
+  </main>
+  <footer>Copyright © 2026 Approach International Student Center, Inc. - Revised on 12/05/2026 · Fictional practice material</footer>
+</div>
+
+<script>
+/* ---------- DATA ---------- */
+/* types: mc (choose), listen (speak "say", then choose), order (tap words). "fix" = short explanation shown after an answer. */
+const PLACES = [
+ { id:"home", name:"Home", emoji:"🏠", note:"Family · numbers · time · my day", qs:[
+  {t:"mc", q:"She is my mother. ___ name is Maria.", o:["Her","His","My"], a:0, fix:"She → her: Her name is Maria."},
+  {t:"listen", say:"fifteen", q:"Which number do you hear?", o:["15","50","5"], a:0, fix:"fifteen = 15 (fifty = 50)."},
+  {t:"mc", e:"🕖", q:"It's 7:45. How do you say it?", o:["seven forty-five","seven fifteen","four seventy-five"], a:0, fix:"7:45 = seven forty-five."},
+  {t:"order", q:"Make a sentence.", w:["She","doesn't","work","on","Sunday."], fix:"She doesn't work on Sunday."},
+  {t:"mc", q:"Marco ___ drink coffee. He drinks tea.", o:["doesn't","don't","isn't"], a:0, fix:"He / she → doesn't + verb."},
+  {t:"mc", e:"👨‍👩‍👧", q:"My father's wife is my ___.", o:["mother","sister","daughter"], a:0, fix:"My father's wife = my mother."},
+  {t:"listen", say:"R. O. S. S. I.", q:"Listen to the spelling. Which name is it?", o:["Rossi","Rosi","Russo"], a:0, fix:"R-O-S-S-I = Rossi."},
+  {t:"mc", q:"How do you say the year 1991?", o:["nineteen ninety-one","one nine nine one","nineteen nineteen-one"], a:0, fix:"1991 = nineteen ninety-one."}
+ ]},
+ { id:"school", name:"School", emoji:"🏫", note:"Sounds · help phrases", qs:[
+  {t:"listen", say:"three", q:"Which word do you hear?", o:["three","tree","free"], a:0, fix:"/th/: tongue between your teeth → three."},
+  {t:"listen", say:"very", q:"Which word do you hear?", o:["very","berry","ferry"], a:0, fix:"/v/: top teeth on your bottom lip → very."},
+  {t:"mc", q:"Which word has the BIG syllable at the END?", o:["cashier (ca·SHIER)","manager (MA·na·ger)","library (LI·bra·ry)"], a:0, fix:"ca·SHIER. The others are strong at the start."},
+  {t:"mc", e:"💬", q:"The cashier talks very fast. You say:", o:["More slowly, please.","How much is it?","Have a nice day."], a:0, fix:"Repair phrase: More slowly, please."},
+  {t:"mc", e:"🤔", q:"You don't know the word \"receipt.\" You say:", o:["What does \"receipt\" mean?","Where is the receipt?","I'll take it."], a:0, fix:"What does ___ mean?"},
+  {t:"listen", say:"right", q:"Which word do you hear?", o:["right","light","night"], a:0, fix:"/r/: your tongue does not touch the top of your mouth."},
+  {t:"order", q:"Make a question.", w:["How","do","you","spell","that?"], fix:"How do you spell that?"},
+  {t:"mc", e:"🎤", q:"In a job interview, you don't hear the question. You say:", o:["Could you repeat the question?","Tell me about yourself.","Nice to meet you."], a:0, fix:"Could you repeat the question?"}
+ ]},
+ { id:"bank", name:"Maple Bank", emoji:"🏦", note:"Bank phrases", qs:[
+  {t:"mc", e:"💵➡️🏦", q:"Put money INTO the bank:", o:["make a deposit","take out money","pay a bill"], a:0, fix:"Money in = make a deposit."},
+  {t:"mc", e:"🏧", q:"Get cash from the machine:", o:["take out money","open an account","transfer money"], a:0, fix:"take out money (at the ATM)."},
+  {t:"mc", e:"📝", q:"Write your name and address on the paper:", o:["fill out a form","check my balance","get a debit card"], a:0, fix:"fill out a form."},
+  {t:"order", q:"Make a sentence.", w:["I","want","to","open","an","account."], fix:"I want to open an account."},
+  {t:"listen", say:"two hundred dollars", q:"How much is the deposit?", o:["$200","$20","$12"], a:0, fix:"two hundred dollars = $200."},
+  {t:"mc", q:"The teller asks: \"How do you spell your last name?\" Marco says:", o:["R-O-S-S-I.","I'm from Italy.","On Pine Street."], a:0, fix:"Spell it: R-O-S-S-I."},
+  {t:"mc", e:"📱", q:"See how much money is in your account:", o:["check my balance","make a deposit","pay a bill"], a:0, fix:"check my balance."},
+  {t:"mc", e:"🕔", q:"The bank opens at 9:00 a.m. and closes at 5:00 p.m. Can you go at 6:00 p.m.?", o:["No, it's closed.","Yes, it's open."], a:0, fix:"It closes at 5:00. At 6:00 it's closed."}
+ ]},
+ { id:"market", name:"Maple Market", emoji:"🛒", note:"Prices · shopping", qs:[
+  {t:"mc", e:"🧦", q:"How much ___ these socks?", o:["are","is","am"], a:0, fix:"These socks = 2 or more → are."},
+  {t:"mc", e:"👔", q:"How much ___ this shirt?", o:["is","are","be"], a:0, fix:"This shirt = 1 thing → is."},
+  {t:"listen", say:"twenty-four ninety-nine", q:"How much is the shirt?", o:["$24.99","$42.99","$24.19"], a:0, fix:"twenty-four ninety-nine = $24.99."},
+  {t:"mc", e:"👕", q:"I like this shirt. Can I try ___ on?", o:["it","them","they"], a:0, fix:"1 thing → it."},
+  {t:"mc", e:"💐", q:"The flowers are beautiful. I'll take ___.", o:["them","it","him"], a:0, fix:"2 or more → them."},
+  {t:"order", q:"Make a question.", w:["Do","you","have","a","bigger","size?"], fix:"Do you have a bigger size?"},
+  {t:"mc", e:"🧾", q:"You pay. The cashier gives you a paper. It's a ___.", o:["receipt","form","bill"], a:0, fix:"After you pay → a receipt."},
+  {t:"mc", e:"🧦🧦🧦", q:"Socks: $3 a pair, or 3 pairs for $8. You buy 3 pairs. You pay:", o:["$8","$9","$3"], a:0, fix:"3 pairs for $8."}
+ ]},
+ { id:"restaurant", name:"Restaurant", emoji:"🍽️", note:"Jobs · the interview", qs:[
+  {t:"mc", e:"👨‍🍳", q:"This person makes food in a restaurant.", o:["a cook","a cashier","a driver"], a:0, fix:"a cook."},
+  {t:"mc", e:"👩‍💼", q:"This person is the boss.", o:["a manager","a server","a cleaner"], a:0, fix:"a manager."},
+  {t:"mc", e:"⏱️", q:"20 hours a week is ___.", o:["part-time","full-time","weekends"], a:0, fix:"part-time (full-time = 40 hours)."},
+  {t:"order", q:"Make a question.", w:["Do","you","have","any","work","experience?"], fix:"Do you have any work experience?"},
+  {t:"mc", q:"\"Can you work weekends?\" The best answer is:", o:["Yes, I can.","Yes, I do.","Yes, I am."], a:0, fix:"Can you…? → Yes, I can. / No, I can't."},
+  {t:"listen", say:"So, tell me about yourself.", q:"What does the manager say?", o:["Tell me about yourself.","Tell me about your sister.","Tell me about the restaurant."], a:0, fix:"Tell me about yourself. (the first interview question)"},
+  {t:"mc", e:"🗺️", q:"On the Maple Town map, the restaurant is ___ the post office.", o:["across from","behind","between"], a:0, fix:"The restaurant is across from the post office."},
+  {t:"mc", e:"🕦", q:"The restaurant opens at 11:30. How do you say it?", o:["eleven thirty","eleven thirteen","twelve thirty"], a:0, fix:"11:30 = eleven thirty."}
+ ]}
+];
+const FINAL = { id:"final", name:"Final Challenge", emoji:"⭐", note:"10 questions from everywhere" };
+
+/* ---------- STATE (saved on this phone) ---------- */
+const KEY = "mapleTownQuest_v1";
+let S = { name:"", best:{}, final:null };
+function load(){ try{ const v = JSON.parse(localStorage.getItem(KEY)); if(v && typeof v==="object") S = Object.assign(S, v);}catch(e){} }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+const $ = id => document.getElementById(id);
+const screens = ["start","mapScreen","quiz","result","end"];
+function show(id){ screens.forEach(s => $(s).classList.toggle("hidden", s!==id)); window.scrollTo(0,0); }
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; };
+const starsFor = (score,total) => { const pct = score/total; return pct>=0.85?3: pct>=0.6?2: score>0?1:0; };
+const starStr = n => "★".repeat(n) + "☆".repeat(3-n);
+const totalStars = () => PLACES.reduce((s,p)=> s + (S.best[p.id]||0), 0);
+const allDone = () => PLACES.every(p => S.best[p.id] !== undefined);
+
+/* ---------- SPEECH ---------- */
+let voice = null;
+function pickVoice(){ try{ const vs = speechSynthesis.getVoices(); voice = vs.find(v=>/en-US/i.test(v.lang)) || vs.find(v=>/^en/i.test(v.lang)) || null; }catch(e){} }
+if ("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(text, slow){
+  if(!("speechSynthesis" in window)){ $("fb").className="feedback no"; $("fb").textContent="Sorry, this phone can't play the sound. Ask your teacher to say it."; return; }
+  try{ speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang="en-US"; if(voice) u.voice=voice; u.rate = slow?0.55:0.9; speechSynthesis.speak(u);}catch(e){}
+}
+
+/* ---------- MAP ---------- */
+function renderMap(){
+  $("hello").textContent = "HELLO, " + S.name.toUpperCase() + "!";
+  $("hdrStars").textContent = "★ " + totalStars() + " / 15";
+  document.querySelectorAll("[data-st]").forEach(el => { const b = S.best[el.dataset.st]; el.textContent = b===undefined ? "" : starStr(b); });
+  document.querySelectorAll(".spot").forEach(g => g.classList.toggle("done", S.best[g.dataset.place]!==undefined));
+  const L = $("legend"); L.innerHTML = "";
+  PLACES.forEach(p => {
+    const b = document.createElement("button"); b.className = "place" + (S.best[p.id]!==undefined ? " done":"");
+    b.innerHTML = `<span class="e">${p.emoji}</span><span><b>${p.name}</b><small>${S.best[p.id]===undefined ? "☆☆☆" : starStr(S.best[p.id])}</small></span>`;
+    b.onclick = () => startPlace(p.id); L.appendChild(b);
+  });
+  const f = document.createElement("button"); f.className = "place final"; f.disabled = !allDone();
+  f.innerHTML = `<span class="e">⭐</span><span><b>Final Challenge</b><small>${allDone() ? (S.final===null ? "10 questions · open!" : "Best: " + S.final + " / 10") : "Play all 5 places first"}</small></span>`;
+  f.onclick = () => startPlace("final"); L.appendChild(f);
+}
+document.querySelectorAll(".spot").forEach(g => {
+  g.addEventListener("click", () => startPlace(g.dataset.place));
+  g.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); startPlace(g.dataset.place);} });
+});
+
+/* ---------- QUIZ ---------- */
+let cur = null, list = [], qi = 0, score = 0, locked = false, picked = [];
+function startPlace(id){
+  if(id==="final"){
+    if(!allDone()) return;
+    cur = FINAL; list = shuffle(PLACES.flatMap(p => p.qs.map(q => Object.assign({from:p.name}, q)))).slice(0,10);
+  } else {
+    cur = PLACES.find(p => p.id===id); list = shuffle(cur.qs);
+  }
+  qi = 0; score = 0; show("quiz"); renderQ();
+}
+function renderQ(){
+  locked = false; const q = list[qi];
+  $("qPlace").textContent = (cur.emoji + " " + cur.name).toUpperCase();
+  $("qCount").textContent = (qi+1) + " / " + list.length;
+  $("qBar").style.width = (qi/list.length*100) + "%";
+  $("qTag").textContent = (q.t==="listen" ? "LISTEN AND CHOOSE" : q.t==="order" ? "PUT THE WORDS IN ORDER" : "CHOOSE THE ANSWER") + (q.from ? " · " + q.from.toUpperCase() : "");
+  $("qEmoji").textContent = q.e || ""; $("qEmoji").classList.toggle("hidden", !q.e);
+  $("qText").textContent = q.q;
+  $("qAudio").classList.toggle("hidden", q.t!=="listen");
+  $("fb").className = "feedback hidden"; $("next").classList.add("hidden");
+  const O = $("opts"); O.innerHTML = "";
+  $("orderBox").classList.toggle("hidden", q.t!=="order");
+  if(q.t==="order"){ setupOrder(q); }
+  else {
+    const idx = shuffle(q.o.map((_,i)=>i));
+    idx.forEach(i => { const b = document.createElement("button"); b.className="opt"; b.textContent=q.o[i]; b.dataset.i=i; b.onclick=()=>answer(i,b); O.appendChild(b); });
+    if(q.t==="listen") setTimeout(()=>speak(q.say,false), 300);
+  }
+}
+$("play").onclick = () => speak(list[qi].say, false);
+$("playSlow").onclick = () => speak(list[qi].say, true);
+
+function answer(i, btn){
+  if(locked) return; locked = true; const q = list[qi]; const ok = i===q.a;
+  document.querySelectorAll(".opt").forEach(b => { b.disabled = true; if(+b.dataset.i===q.a) b.classList.add("right"); });
+  if(!ok) btn.classList.add("wrong");
+  finish(ok, q.fix);
+}
+function setupOrder(q){
+  picked = []; const A = $("orderArea"), B = $("orderBank"); A.innerHTML=""; B.innerHTML="";
+  let order = shuffle(q.w.map((_,i)=>i)); if(order.every((v,i)=>v===i)) order = order.reverse();
+  order.forEach(i => { const w = document.createElement("button"); w.className="word"; w.textContent=q.w[i]; w.onclick=()=>{ if(locked||w.classList.contains("used")) return; w.classList.add("used"); picked.push(i);
+      const c=document.createElement("button"); c.className="word"; c.textContent=q.w[i]; c.onclick=()=>{ if(locked) return; const k=picked.indexOf(i); picked.splice(k,1); c.remove(); w.classList.remove("used"); }; A.appendChild(c); }; B.appendChild(w); });
+}
+$("orderClear").onclick = () => { if(!locked) setupOrder(list[qi]); };
+$("orderCheck").onclick = () => {
+  if(locked) return; const q = list[qi];
+  if(picked.length < q.w.length){ $("fb").className="feedback no"; $("fb").innerHTML="Use <b>all</b> the words."; return; }
+  locked = true; const ok = picked.map(i=>q.w[i]).join(" ") === q.w.join(" ");
+  finish(ok, q.fix);
+};
+function finish(ok, fix){
+  if(ok) score++;
+  const F = $("fb"); F.className = "feedback " + (ok?"ok":"no");
+  F.innerHTML = (ok ? "<b>✓ Correct!</b> " : "<b>✗ Not quite.</b> ") + fix;
+  const N = $("next"); N.classList.remove("hidden"); N.textContent = qi===list.length-1 ? "See my stars" : "Next"; N.focus({preventScroll:true});
+}
+$("next").onclick = () => { qi++; if(qi<list.length) renderQ(); else placeDone(); };
+$("quit").onclick = () => { try{speechSynthesis.cancel();}catch(e){} show("mapScreen"); renderMap(); };
+
+/* ---------- RESULTS ---------- */
+let lastPlace = null;
+function placeDone(){
+  $("qBar").style.width = "100%"; lastPlace = cur.id;
+  if(cur.id==="final"){
+    S.final = Math.max(S.final===null?0:S.final, score); save(); renderEnd(score); return;
+  }
+  const st = starsFor(score, list.length);
+  S.best[cur.id] = Math.max(S.best[cur.id] ?? 0, st); save();
+  $("rPlace").textContent = (cur.emoji + " " + cur.name).toUpperCase();
+  $("rTitle").innerHTML = st===3 ? "Excellent <em>work!</em>" : st===2 ? "Good <em>job!</em>" : "Keep <em>trying!</em>";
+  $("rStars").textContent = starStr(st);
+  $("rScore").textContent = score + " / " + list.length + " correct";
+  $("rTip").textContent = allDone() ? "You visited all 5 places. The Final Challenge is open!" : (st<3 ? "Try again for 3 stars, or visit a new place." : "Visit a new place on the map.");
+  show("result");
+}
+function renderEnd(finalScore){
+  $("eName").textContent = S.name;
+  $("eStars").textContent = "★ " + totalStars() + " / 15";
+  $("eTotal").textContent = "Final Challenge: " + finalScore + " / 10" + (S.final!==finalScore ? "  (best: " + S.final + ")" : "");
+  $("eDate").textContent = new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"}).toUpperCase();
+  $("eSummary").innerHTML = PLACES.map(p => `<div><span>${p.emoji} ${p.name}</span><span>${starStr(S.best[p.id]||0)}</span></div>`).join("");
+  show("end");
+}
+$("toMap").onclick = () => { show("mapScreen"); renderMap(); };
+$("endMap").onclick = () => { show("mapScreen"); renderMap(); };
+$("retry").onclick = () => startPlace(lastPlace);
+
+/* ---------- START ---------- */
+$("name").addEventListener("input", e => $("go").disabled = e.target.value.trim().length < 1);
+$("name").addEventListener("keydown", e => { if(e.key==="Enter" && !$("go").disabled) $("go").click(); });
+$("go").onclick = () => { S.name = $("name").value.trim(); save(); show("mapScreen"); renderMap(); };
+$("reset").onclick = () => { S = {name:"", best:{}, final:null}; save(); $("name").value=""; $("go").disabled=true; $("hdrStars").textContent=""; show("start"); };
+
+load();
+if(S.name){ show("mapScreen"); renderMap(); } else show("start");
+</script>
+</body>
+</html>
