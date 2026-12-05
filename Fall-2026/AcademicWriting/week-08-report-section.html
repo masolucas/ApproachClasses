@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Which Section? · Week 8 · Academic Writing Advanced</title>
+<style>
+  :root {
+    --navy: #0C2340; --gold: #AE9142; --gold-b: #D39F10; --warm: #EFE9D9; --paper: #FFFFFF;
+    --ink: #1A1A1A; --ink-s: #3D3D3D; --muted: #7A7A7A; --sky: #EDF2F9; --teal: #0E6B6B; --teal-s: #D0EDED;
+    --green: #26890C; --green-s: #D4EDDA; --red: #C0392B; --red-s: #F8D7DA;
+    --serif: Cambria, Georgia, "Times New Roman", serif; --sans: Calibri, "Segoe UI", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { background: var(--navy); color: var(--warm); font-family: var(--serif); overflow: hidden; user-select: none; }
+  .frame { position: fixed; inset: 0; pointer-events: none; }
+  .frame i { position: absolute; width: 44px; height: 44px; border: 0 solid var(--gold); }
+  .frame i:nth-child(1) { top: 22px; left: 22px; border-top-width: 2px; border-left-width: 2px; }
+  .frame i:nth-child(2) { top: 22px; right: 22px; border-top-width: 2px; border-right-width: 2px; }
+  .frame i:nth-child(3) { bottom: 22px; left: 22px; border-bottom-width: 2px; border-left-width: 2px; }
+  .frame i:nth-child(4) { bottom: 22px; right: 22px; border-bottom-width: 2px; border-right-width: 2px; }
+  .eyebrow { font-family: var(--sans); font-weight: 700; letter-spacing: .28em; text-transform: uppercase; font-size: 13px; color: var(--gold); }
+  .chrome { position: fixed; top: 34px; left: 44px; display: flex; align-items: center; gap: 12px; z-index: 5; }
+  .mono { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--gold); display: grid; place-items: center; color: var(--gold); font-style: italic; font-weight: 700; }
+  .chrome small { display: block; font-family: var(--sans); font-size: 10px; letter-spacing: .2em; opacity: .8; margin-top: 2px; }
+  .hud { position: fixed; top: 34px; right: 50px; display: flex; gap: 26px; font-family: Consolas, monospace; font-size: 18px; color: var(--gold); z-index: 5; }
+  .hud span b { color: var(--warm); font-weight: 400; }
+  .screen { position: absolute; inset: 0; display: none; }
+  .screen.on { display: block; }
+  button { font-family: var(--sans); cursor: pointer; border: none; }
+  .btn { background: var(--gold); color: var(--navy); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: 15px; padding: 14px 26px; border-radius: 4px; }
+  .btn:hover { background: var(--gold-b); }
+  .btn.ghost { background: transparent; color: var(--warm); border: 1.5px solid rgba(239,233,217,.45); }
+  kbd { font-family: Consolas, monospace; border: 1px solid rgba(239,233,217,.5); border-radius: 3px; padding: 1px 6px; }
+
+  /* intro */
+  .center { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 9vw; }
+  .center h1 { font-size: clamp(52px, 7vw, 100px); font-weight: 400; line-height: 1; margin: 18px 0; letter-spacing: -.02em; }
+  .center h1 em { color: var(--gold); }
+  .ph { display: none; }
+  .center p { font-style: italic; font-size: 22px; max-width: 860px; margin-bottom: 14px; line-height: 1.4; }
+  .legend { display: flex; gap: 14px; margin: 22px 0 32px; flex-wrap: wrap; }
+  .legend div { border: 1.5px solid rgba(239,233,217,.3); border-radius: 6px; padding: 10px 16px; font-size: 18px; }
+  .legend div b { font-family: var(--sans); color: var(--gold); letter-spacing: .1em; font-size: 12px; display: block; }
+
+  /* play area */
+  .zone { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center;
+    border: 2px dashed rgba(174,145,66,.55); border-radius: 10px; color: var(--warm); cursor: pointer; transition: background .15s, border-color .15s, transform .15s; padding: 10px; }
+  .zone .ic { font-size: 34px; display: block; margin-bottom: 6px; }
+  .zone .nm { font-size: clamp(20px, 2vw, 28px); line-height: 1.15; }
+  .zone .dir { display: block; font-family: var(--sans); font-weight: 700; letter-spacing: .22em; font-size: 12px; color: var(--gold); margin-top: 8px; }
+  .zone.hot { background: rgba(174,145,66,.18); border-color: var(--gold-b); border-style: solid; transform: scale(1.03); }
+  .zone.correct { background: rgba(38,137,12,.28); border-color: #5BC23B; border-style: solid; }
+  .zone.wrong { background: rgba(192,57,43,.28); border-color: #E2695C; border-style: solid; }
+  #zL { left: 4vw; top: 30vh; width: 18vw; height: 40vh; }
+  #zR { right: 4vw; top: 30vh; width: 18vw; height: 40vh; }
+  #zU { left: 50%; transform: translateX(-50%); top: 9vh; width: 34vw; height: 15vh; }
+  #zU.hot { transform: translateX(-50%) scale(1.03); }
+  .card { position: absolute; left: 50%; top: 56%; width: min(44vw, 640px); min-height: 34vh; transform: translate(-50%, -50%);
+    background: var(--paper); color: var(--ink); border-radius: 12px; padding: 34px 38px; box-shadow: 0 18px 40px rgba(0,0,0,.35);
+    display: flex; flex-direction: column; justify-content: center; cursor: grab; touch-action: none; }
+  .card.drag { cursor: grabbing; transition: none; }
+  .card.fly { transition: transform .35s ease, opacity .35s ease; }
+  .card .lab { font-family: var(--sans); font-weight: 700; letter-spacing: .22em; font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+  .card .txt { font-size: clamp(24px, 2.5vw, 36px); line-height: 1.3; color: var(--navy); }
+  .feedback { position: absolute; left: 50%; bottom: 6vh; transform: translateX(-50%); width: min(60vw, 900px); text-align: center; display: none; }
+  .feedback.on { display: block; animation: rise .3s ease; }
+  .feedback .verdict { font-size: clamp(30px, 3vw, 44px); margin-bottom: 6px; }
+  .feedback .verdict.ok { color: #7BD65C; }
+  .feedback .verdict.no { color: #F08A7E; }
+  .feedback .why { font-style: italic; font-size: 20px; margin-bottom: 14px; }
+  .feedback .sent { font-size: 18px; opacity: .85; margin-bottom: 16px; }
+  @keyframes rise { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+  .help { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); font-family: var(--sans); font-size: 14px; opacity: .6; letter-spacing: .04em; white-space: nowrap; }
+
+  /* end */
+  .missed { margin: 10px 0 26px; max-height: 40vh; overflow: auto; max-width: 980px; }
+  .missed div { border-left: 3px solid var(--gold); padding: 8px 14px; margin-bottom: 10px; font-size: 18px; }
+  .missed div b { font-family: var(--sans); color: var(--gold); letter-spacing: .1em; font-size: 12px; display: block; margin-bottom: 2px; }
+
+  /* ---------- phone layout: card on top, three options in a row at the bottom ---------- */
+  @media (max-width: 820px), (max-height: 500px) and (pointer: coarse) {
+    .frame, .chrome { display: none; }
+    .hud { top: 14px; right: 0; left: 0; justify-content: center; gap: 16px; font-size: 13px; }
+    .center { justify-content: flex-start; padding: 48px 7vw 30px; overflow-y: auto; }
+    .center h1 { font-size: 52px; }
+    .center p { font-size: 17px; }
+    .legend div { font-size: 15px; padding: 8px 12px; }
+    #zL, #zU, #zR { top: auto; bottom: 14px; height: 24vh; min-height: 120px; width: calc((100vw - 40px) / 3); transform: none; padding: 6px; }
+    #zL { left: 10px; } #zU { left: calc(10px + (100vw - 40px) / 3 + 10px); } #zR { left: auto; right: 10px; }
+    #zU.hot, .zone.hot { transform: scale(1.03); }
+    .zone .ic { font-size: 26px; margin-bottom: 4px; }
+    .zone .nm { font-size: 15px; hyphens: manual; overflow-wrap: anywhere; }
+    .desk { display: none; } .ph { display: revert; }
+    .zone .dir { font-size: 10px; letter-spacing: .12em; }
+    .card { top: 36%; width: calc(100vw - 32px); min-height: 0; padding: 24px 22px; }
+    .card .txt { font-size: 22px; }
+    .feedback { bottom: calc(24vh + 30px); width: calc(100vw - 32px); }
+    .feedback .verdict { font-size: 26px; }
+    .feedback .why { font-size: 16px; }
+    .help { bottom: calc(24vh + 26px); font-size: 12px; white-space: normal; text-align: center; width: 90vw; }
+    .missed div { font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+<div class="frame"><i></i><i></i><i></i><i></i></div>
+<div class="chrome"><div class="mono">A</div><div><span class="eyebrow" style="font-size:10px">Academic Writing · Advanced</span><small>WEEK 08 · REPORT STRUCTURE</small></div></div>
+<div class="hud" id="hud" style="display:none"><span>CARD <b id="hCard"></b></span><span>CORRECT <b id="hScore">0</b></span><span>STREAK <b id="hStreak">0</b></span></div>
+
+<section id="intro" class="screen on">
+  <div class="center">
+    <div class="eyebrow">Week 08 · Swipe Game</div>
+    <h1>Which <em>section?</em></h1>
+    <p>Each card is a sentence from a report. Three sections appear<span class="desk">: left, right, and up</span><span class="ph"> at the bottom of the screen</span>. The options change on every card, so read carefully!</p>
+    <p class="desk">Everybody points first (left arm, right arm, or both arms up). Then a volunteer swipes the card.</p>
+    <p class="ph">Tap the correct section, or swipe the card left, down, or right.</p>
+    <div class="legend" id="legend"></div>
+    <div><button class="btn" id="go">Start</button></div>
+    <p class="desk" style="font-size:15px;font-style:normal;opacity:.7;margin-top:26px;font-family:var(--sans)">Drag the card · or press <kbd>←</kbd> <kbd>↑</kbd> <kbd>→</kbd> · <kbd>Enter</kbd> next card</p>
+  </div>
+</section>
+
+<section id="play" class="screen">
+  <div class="zone" id="zU" data-dir="U"></div>
+  <div class="zone" id="zL" data-dir="L"></div>
+  <div class="zone" id="zR" data-dir="R"></div>
+  <div class="card" id="card"><div class="lab" id="cLab"></div><div class="txt" id="cTxt"></div></div>
+  <div class="feedback" id="fb">
+    <div class="verdict" id="fVerdict"></div>
+    <div class="why" id="fWhy"></div>
+    <button class="btn" id="nextBtn">Next card →</button>
+  </div>
+  <div class="help" id="help">Drag the card to a section · or use ← ↑ →</div>
+</section>
+
+<section id="end" class="screen">
+  <div class="center">
+    <div class="eyebrow">Final score</div>
+    <h1 id="endTitle"></h1>
+    <p id="endSub"></p>
+    <div class="missed" id="missed"></div>
+    <div style="display:flex;gap:12px"><button class="btn" id="again">Play again</button><button class="btn ghost" id="replayMissed">Replay missed cards</button></div>
+  </div>
+</section>
+
+<script>
+const SECTIONS = { ES: ["🎯", "Executive Summary"], BG: ["🧭", "Background"], FI: ["📊", "Findings"], RE: ["✅", "Recommendations"] };
+const DECK = [{"t":"A new time-clock system was installed in March to reduce payroll errors.","a":"BG","d":["FI","RE"],"clue":"It describes what exists and why: the context."},{"t":"58% of drivers reported that the new routes are longer.","a":"FI","d":["ES","BG"],"clue":"A number from the survey = evidence."},{"t":"Weekly safety meetings should be held every Monday at 8:00 a.m.","a":"RE","d":["BG","FI"],"clue":"\"should be + V3\" = an action to take."},{"t":"This report examines the causes of the increase in customer complaints.","a":"ES","d":["BG","FI"],"clue":"\"This report examines …\" opens the summary."},{"t":"This suggests that the problem is training, not equipment.","a":"FI","d":["ES","RE"],"clue":"\"This suggests that …\" explains the evidence."},{"t":"Since 2024, the company has used paper forms for all vacation requests.","a":"BG","d":["FI","RE"],"clue":"\"Since 2024 …\" describes the current situation."},{"t":"It is recommended that the forms be moved online.","a":"RE","d":["ES","FI"],"clue":"\"It is recommended that … be + V3\""},{"t":"The main finding is that most delays happen on Friday afternoons.","a":"ES","d":["FI","BG"],"clue":"\"The main finding is …\" summarizes the whole report."},{"t":"Of the 120 customers surveyed, 46% said that the checkout lines were too long.","a":"FI","d":["BG","ES"],"clue":"Survey data = evidence."},{"t":"The company opened its second store in 2023.","a":"BG","d":["ES","FI"],"clue":"A fact about the history of the company: context."},{"t":"An additional cashier should be scheduled on Saturday mornings.","a":"RE","d":["FI","ES"],"clue":"\"should be + V3\" = a specific action."},{"t":"The purpose of this report is to explain why online orders are often delayed.","a":"ES","d":["BG","RE"],"clue":"\"The purpose of this report is …\""},{"t":"This is important because late orders lead to refunds and lost customers.","a":"FI","d":["BG","RE"],"clue":"\"This is important because …\" explains the evidence."},{"t":"Currently, all orders are packed by two employees on the night shift.","a":"BG","d":["FI","RE"],"clue":"\"Currently, …\" describes the situation now."},{"t":"If these steps are taken, delivery times are expected to improve within two months.","a":"RE","d":["FI","ES"],"clue":"The expected result of the actions closes the Recommendations."},{"t":"A survey of 50 drivers was conducted in May. The main finding is that routes are too long.","a":"ES","d":["FI","BG"],"clue":"Method + main finding together = a summary."}];
+const $ = id => document.getElementById(id);
+const PHONE = window.matchMedia("(max-width: 820px), (max-height: 500px) and (pointer: coarse)");
+const st = { order: [], i: 0, score: 0, streak: 0, missed: [], map: {}, locked: false };
+
+$("legend").innerHTML = Object.values(SECTIONS).map(([ic, n]) => `<div><b>${ic}</b>${n}</div>`).join("");
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+function start(cards) {
+  st.order = cards; st.i = 0; st.score = 0; st.streak = 0; st.missed = [];
+  show("play"); $("hud").style.display = "flex"; deal();
+}
+function show(id) { document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id)); }
+
+function deal() {
+  const c = st.order[st.i];
+  const opts = shuffle([c.a, ...c.d]);
+  st.map = { L: opts[0], U: opts[1], R: opts[2] };
+  ["L", "U", "R"].forEach(dz => {
+    const z = $("z" + dz); const [ic, nm] = SECTIONS[st.map[dz]];
+    z.className = "zone";
+    z.innerHTML = `<div><span class="ic">${ic}</span><span class="nm">${PHONE.matches && st.map[dz] === "RE" ? "Recommen\u00ADdations" : nm}</span><span class="dir">${(PHONE.matches ? { L: "← SWIPE", U: "↓ SWIPE", R: "SWIPE →" } : { L: "← LEFT", U: "↑ UP", R: "RIGHT →" })[dz]}</span></div>`;
+  });
+  const card = $("card");
+  card.className = "card"; card.style.transform = "translate(-50%, -50%)"; card.style.opacity = 1;
+  $("cLab").textContent = "WHICH SECTION IS THIS SENTENCE FROM?";
+  $("cTxt").textContent = c.t;
+  $("fb").classList.remove("on"); $("help").style.display = "block";
+  $("help").textContent = PHONE.matches ? "Tap an option, or swipe the card left, down, or right" : "Drag the card to a section · or use ← ↑ →";
+  $("hCard").textContent = `${st.i + 1}/${st.order.length}`; $("hScore").textContent = st.score; $("hStreak").textContent = st.streak;
+  st.locked = false;
+}
+
+function choose(dz) {
+  if (st.locked) return; st.locked = true;
+  const c = st.order[st.i], picked = st.map[dz], ok = picked === c.a;
+  const card = $("card");
+  const off = { L: "translate(-185%, -50%) rotate(-14deg)", R: "translate(85%, -50%) rotate(14deg)", U: PHONE.matches ? "translate(-50%, 120%) scale(.4)" : "translate(-50%, -190%)" }[dz];
+  card.classList.remove("drag"); card.classList.add("fly"); card.style.transform = off; card.style.opacity = 0;
+  $("z" + dz).classList.add(ok ? "correct" : "wrong");
+  if (!ok) { const right = Object.keys(st.map).find(k => st.map[k] === c.a); $("z" + right).classList.add("correct"); }
+  if (ok) { st.score++; st.streak++; } else { st.streak = 0; st.missed.push(c); }
+  $("hScore").textContent = st.score; $("hStreak").textContent = st.streak;
+  $("fVerdict").className = "verdict " + (ok ? "ok" : "no");
+  $("fVerdict").textContent = ok ? (st.streak >= 3 ? `Correct! ${st.streak} in a row!` : "Correct!") : `Not quite: it's ${SECTIONS[c.a][1]}.`;
+  $("fWhy").textContent = "Clue: " + c.clue;
+  $("help").style.display = "none";
+  setTimeout(() => $("fb").classList.add("on"), 200);
+}
+function next() {
+  if (!st.locked) return;
+  if (st.i < st.order.length - 1) { st.i++; deal(); } else finish();
+}
+function finish() {
+  show("end"); $("hud").style.display = "none";
+  $("endTitle").innerHTML = `${st.score} <em>/ ${st.order.length}</em>`;
+  $("endSub").textContent = st.missed.length ? "Review the cards the class missed. What are the clue words?" : "Perfect round! Every card in the right section.";
+  $("missed").innerHTML = "";
+  st.missed.forEach(c => { const d = document.createElement("div"); d.innerHTML = `<b>${SECTIONS[c.a][1].toUpperCase()}</b>`; d.appendChild(document.createTextNode(c.t)); $("missed").appendChild(d); });
+  $("replayMissed").style.display = st.missed.length ? "inline-block" : "none";
+}
+
+// drag
+(function () {
+  const card = $("card"); let sx = 0, sy = 0, dragging = false, hot = null;
+  const zoneFor = (dx, dy) => {
+    if (PHONE.matches) { if (dy > 80 && Math.abs(dy) > Math.abs(dx)) return "U"; if (dx < -70) return "L"; if (dx > 70) return "R"; return null; }
+    if (dy < -110 && Math.abs(dy) > Math.abs(dx)) return "U"; if (dx < -130) return "L"; if (dx > 130) return "R"; return null; };
+  card.addEventListener("pointerdown", e => { if (st.locked) return; dragging = true; sx = e.clientX; sy = e.clientY; card.classList.add("drag"); card.setPointerCapture(e.pointerId); });
+  card.addEventListener("pointermove", e => {
+    if (!dragging) return; const dx = e.clientX - sx, dy = e.clientY - sy;
+    card.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) rotate(${dx / 25}deg)`;
+    const z = zoneFor(dx, dy); if (z !== hot) { if (hot) $("z" + hot).classList.remove("hot"); if (z) $("z" + z).classList.add("hot"); hot = z; }
+  });
+  const end = e => {
+    if (!dragging) return; dragging = false; card.classList.remove("drag");
+    if (hot) { $("z" + hot).classList.remove("hot"); const z = hot; hot = null; choose(z); }
+    else { card.classList.add("fly"); card.style.transform = "translate(-50%, -50%)"; setTimeout(() => card.classList.remove("fly"), 360); }
+  };
+  card.addEventListener("pointerup", end); card.addEventListener("pointercancel", end);
+})();
+["L", "U", "R"].forEach(dz => $("z" + dz).addEventListener("click", () => choose(dz)));
+
+document.addEventListener("keydown", e => {
+  if (!$("play").classList.contains("on")) { if (e.key === "Enter" && $("intro").classList.contains("on")) start(shuffle(DECK)); return; }
+  if (e.key === "ArrowLeft") choose("L"); else if (e.key === "ArrowRight") choose("R"); else if (e.key === "ArrowUp") choose("U");
+  else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); next(); }
+});
+PHONE.addEventListener("change", () => { if ($("play").classList.contains("on") && !st.locked) deal(); });
+$("go").onclick = () => start(shuffle(DECK));
+$("nextBtn").onclick = next;
+$("again").onclick = () => start(shuffle(DECK));
+$("replayMissed").onclick = () => start(shuffle(st.missed));
+</script>
+</body>
+</html>
