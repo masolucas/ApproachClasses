@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final Exam Review · Academic Writing Advanced</title>
+<style>
+:root{
+  --navy:#0C2340;--gold:#AE9142;--gold-b:#D39F10;--warm:#EFE9D9;
+  --bg:#FFFFFF;--card:#FFFFFF;--ink:#1A1A1A;--ink-s:#3D3D3D;--muted:#7A7A7A;--line:#E3DCC8;--sky:#EDF2F9;
+  --green:#26890C;--green-s:#E3F2DC;--red:#C0392B;--red-s:#FBE3E1;--amber:#B45309;--amber-s:#FEF3C7;
+  --serif:Cambria,Georgia,"Times New Roman",serif;--sans:Calibri,"Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink-s);font-family:var(--serif);font-size:17px;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:18px 18px 110px}
+header{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--gold);padding-bottom:10px;margin-bottom:22px}
+.mono{width:30px;height:30px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-style:italic;font-weight:bold;font-size:16px;flex:none}
+.brand{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--navy)}
+.brand small{display:block;font-weight:400;color:var(--muted);letter-spacing:.12em;font-size:10px}
+.eyebrow{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+h1{font-weight:400;color:var(--navy);font-size:40px;line-height:1.1;margin:0 0 10px;letter-spacing:-.5px}
+h1 em,h2 em{color:var(--gold)}
+h2{font-weight:400;color:var(--navy);font-size:26px;margin:0 0 8px}
+.lead{font-style:italic;color:var(--ink-s)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.fact{border-top:2px solid var(--gold);padding-top:6px}
+.fact b{display:block;font-size:24px;color:var(--navy);font-weight:400}
+.fact span{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+ul.rules{padding-left:20px}ul.rules li{margin:4px 0}
+label.nm{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.14em;font-weight:700;color:var(--gold);margin:18px 0 4px}
+input[type=text]{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.btn{font-family:var(--sans);font-weight:700;font-size:16px;letter-spacing:.04em;border:0;border-radius:10px;padding:13px 22px;cursor:pointer;background:#0C2340;color:#EFE9D9}
+.btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.progress{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:0 0 18px}
+.progress i{display:block;height:100%;background:var(--gold);transition:width .25s}
+.qhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.pts{font-family:var(--sans);font-size:12px;color:var(--muted)}
+.prompt{font-size:19px;color:var(--ink);margin:8px 0 6px}
+.ctx{margin:4px 0;padding-left:12px;border-left:3px solid var(--gold);color:var(--ink-s)}
+.ctx.q{font-style:italic}
+.hint{font-family:var(--sans);font-size:13px;font-weight:700;color:var(--gold);margin:10px 0 6px;letter-spacing:.03em}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;font:inherit;color:var(--ink-s);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;width:100%}
+.opt .k{font-family:var(--sans);font-weight:700;color:var(--gold);min-width:20px}
+.opt.sel{border-color:var(--gold);background:var(--amber-s);color:var(--ink)}
+.opt:focus-visible,.chip:focus-visible,.seg button:focus-visible{outline:3px solid var(--gold-b);outline-offset:2px}
+.row{border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px;background:var(--card)}
+.row p{margin:0 0 8px;color:var(--ink)}
+.row p b{color:var(--gold);font-family:var(--sans)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{flex:1 1 0;min-width:90px;font-family:var(--sans);font-size:14px;font-weight:700;padding:9px 8px;border-radius:8px;border:1.5px solid var(--line);background:transparent;color:var(--navy);cursor:pointer}
+.seg button.sel{background:#0C2340;color:#EFE9D9;border-color:#0C2340}
+.sentence{font-size:20px;color:var(--ink);margin:14px 0}
+.blank{display:inline-block;min-width:130px;border-bottom:2px solid var(--gold);text-align:center;color:var(--gold);font-weight:bold;padding:0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{font:inherit;font-size:17px;padding:8px 14px;border-radius:20px;border:1.5px solid var(--gold);background:var(--card);color:var(--ink);cursor:pointer}
+.chip.used{opacity:.25;pointer-events:none}
+.build{min-height:58px;border:1.5px dashed var(--gold);border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.build:empty::before{content:"Tap the words below in order.";color:var(--muted);font-style:italic;padding-left:6px}
+.build .chip{background:var(--amber-s)}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 18px}
+.nav .in{max-width:760px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.nav .count{font-family:var(--sans);font-size:13px;color:var(--muted)}
+.warn{display:none;margin-top:14px;padding:12px 14px;border:1.5px solid var(--amber);border-radius:10px;background:var(--amber-s);color:var(--ink)}
+.warn.show{display:block}
+.score{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin:12px 0 18px}
+.ring{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ring div{width:96px;height:96px;border-radius:50%;background:var(--bg);display:grid;place-items:center;text-align:center;line-height:1.1}
+.ring b{font-size:28px;color:var(--navy);font-weight:400}.ring span{font-family:var(--sans);font-size:12px;color:var(--muted)}
+.secs{flex:1;min-width:220px}
+.sec{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0;font-size:15px}
+.sec b{font-family:var(--sans);color:var(--navy)}
+.filter{display:flex;gap:8px;margin:8px 0 4px;flex-wrap:wrap}
+.res{border:1.5px solid var(--line);border-left-width:6px;border-radius:10px;padding:14px 16px;margin:14px 0;background:var(--card)}
+.res.ok{border-left-color:var(--green)}.res.no{border-left-color:var(--red)}.res.part{border-left-color:var(--amber)}
+.tag{display:inline-block;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.08em;padding:3px 9px;border-radius:20px;text-transform:uppercase}
+.ok .tag{background:var(--green-s);color:var(--green)}.no .tag{background:var(--red-s);color:var(--red)}.part .tag{background:var(--amber-s);color:var(--amber)}
+.res .prompt{font-size:17px}
+.ans{margin:8px 0 0;font-size:15px}
+.ans dt{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.ans dd{margin:2px 0 0}
+.good{color:var(--green)}.bad{color:var(--red)}
+.why{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--sky);font-style:italic;font-size:15px;color:var(--ink)}
+.hidden{display:none}
+.foot{font-family:var(--sans);font-size:11px;color:var(--muted);letter-spacing:.1em;text-align:center;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="mono">A</div><div class="brand">ACADEMIC WRITING · ADVANCED<small>FINAL EXAM REVIEW</small></div></header>
+  <main id="app"></main>
+</div>
+<div class="nav hidden" id="nav"><div class="in">
+  <button class="btn ghost" id="back">Back</button>
+  <span class="count" id="count"></span>
+  <button class="btn" id="next">Next</button>
+</div></div>
+
+<script>
+const QUIZ = {"schema_version": "1.0", "exam_metadata": {"title": "Final Exam Review Quiz 1 (Online)", "instructions": "15 questions to practice for the final exam. They are like the questions on the exam. All texts, names, studies, and numbers are fictional practice materials."}, "sections": [{"id": "section_1", "title": "Section 1: Thesis Statements", "instructions": "Choose the best answer. A strong thesis has a topic, an arguable position, and a preview of the reasons.", "passage": null, "questions": [{"id": "q1", "type": "drag_categorize", "grading": "auto", "points": 4, "prompt": "Sort each statement. Is it debatable (it can be a thesis) or factual (it cannot be a thesis)?", "items": ["Many hospitals in the United States now use electronic health records for their patients.", "Employers should pay for transit passes because they would cut late arrivals and lower parking costs.", "Universities should make first-year textbooks free because high prices hurt students' grades and budgets.", "Most American community colleges offer evening and weekend classes for adults who work."], "categories": [{"id": "debatable", "label": "Debatable (thesis)"}, {"id": "factual", "label": "Factual (not a thesis)"}], "answers": {"Many hospitals in the United States now use electronic health records for their patients.": "factual", "Employers should pay for transit passes because they would cut late arrivals and lower parking costs.": "debatable", "Universities should make first-year textbooks free because high prices hurt students' grades and budgets.": "debatable", "Most American community colleges offer evening and weekend classes for adults who work.": "factual"}}, {"id": "q2", "type": "multiple_choice", "grading": "auto", "points": 1, "prompt": "What is missing from this thesis statement?\n\"Students should be required to do it because it builds skills, confidence, and work experience.\"", "options": [{"key": "a", "text": "The topic"}, {"key": "b", "text": "A clear position"}, {"key": "c", "text": "The preview (the reasons)"}], "answer": "a"}, {"id": "q3", "type": "matching", "grading": "auto", "points": 3, "prompt": "Rank these three thesis statements about remote work, from strongest to weakest.", "left_items": [{"id": "1", "text": "In this essay, I will explain remote work, including its history, the tools people use, and how companies feel about it."}, {"id": "2", "text": "Working from home is a much better option for many employees for a lot of reasons, and more companies should think about it."}, {"id": "3", "text": "Companies should let employees work from home two days a week because it saves commuting time, cuts costs, and raises morale."}], "right_items": [{"key": "A", "text": "1st: Strongest"}, {"key": "B", "text": "2nd: Middle"}, {"key": "C", "text": "3rd: Weakest"}], "answers": {"1": "C", "2": "B", "3": "A"}}, {"id": "q4", "type": "multiple_choice", "grading": "auto", "points": 1, "prompt": "Choose the best revision of this vague thesis:\n\"Social media is a problem.\"", "options": [{"key": "a", "text": "Social media is a big problem for many people today, and it can have different effects on their lives and families."}, {"key": "b", "text": "This essay is about social media and the different problems that it causes for young people and their families."}, {"key": "c", "text": "High schools should teach a social media course because it protects privacy, reduces bullying, and builds healthy habits."}, {"key": "d", "text": "Most teenagers in the United States use at least one social media app, and many of them check it every single day."}], "answer": "c"}, {"id": "q5", "type": "multiple_select", "grading": "auto", "points": 2, "prompt": "Which TWO are strong thesis statements? Select all that apply.", "options": [{"key": "a", "text": "Cities should plant more trees downtown because trees lower summer temperatures, clean the air, and attract shoppers."}, {"key": "b", "text": "Many cities have planted trees downtown, and some of them have also built small parks for people who work nearby."}, {"key": "c", "text": "Colleges should offer a free nutrition class because it improves students' health, saves them money, and builds habits."}, {"key": "d", "text": "Healthy food is very important for college students for many reasons, and colleges should think about this issue."}], "correct_answers": ["a", "c"]}]}, {"id": "section_2", "title": "Section 2: Building an Argument (CEE)", "instructions": "Claim, Evidence, and Explanation. All studies, names, and numbers are fictional practice text.", "passage": null, "questions": [{"id": "q6", "type": "drag_categorize", "grading": "auto", "points": 3, "prompt": "These three sentences come from one paragraph. Is each sentence the Claim, Evidence, or the Explanation? (Fictional practice text.)", "items": ["Public libraries should offer free coding classes for adults who want to change careers.", "In a survey by the Eastport Library, 45% of adult visitors said they wanted to learn computer skills for work.", "This shows a real demand for tech training, so free classes would help adults move into better-paying jobs."], "categories": [{"id": "claim", "label": "Claim"}, {"id": "evidence", "label": "Evidence"}, {"id": "explanation", "label": "Explanation"}], "answers": {"Public libraries should offer free coding classes for adults who want to change careers.": "claim", "In a survey by the Eastport Library, 45% of adult visitors said they wanted to learn computer skills for work.": "evidence", "This shows a real demand for tech training, so free classes would help adults move into better-paying jobs.": "explanation"}}, {"id": "q7", "type": "multiple_choice", "grading": "auto", "points": 1, "prompt": "Which sentence does NOT belong in this paragraph? (Fictional practice text.)\n(1) Hospitals should give nurses longer breaks during twelve-hour shifts. (2) Many hospitals also have a cafeteria that is open 24 hours a day. (3) A study by the Coastal Health Network found that nurses with two 30-minute breaks made 20% fewer medication errors. (4) This suggests that rest protects patients, so longer breaks are a safety issue, not just a comfort issue.", "options": [{"key": "a", "text": "Sentence 1"}, {"key": "b", "text": "Sentence 2"}, {"key": "c", "text": "Sentence 3"}, {"key": "d", "text": "Sentence 4"}], "answer": "b"}, {"id": "q8", "type": "true_false", "grading": "auto", "points": 1, "prompt": "The evidence supports the claim. (Fictional practice text.)\nClaim: Schools should start a walking-to-school program.\nEvidence: A city report found that school lunch prices rose 10% last year.", "answer": "F"}, {"id": "q9", "type": "multiple_choice", "grading": "auto", "points": 1, "prompt": "Choose the best Explanation sentence. (Fictional practice text.)\nClaim: Companies should offer free English classes to their employees.\nEvidence: At the Harbor Hotel, employees who took free English classes received 30% more positive guest reviews.", "options": [{"key": "a", "text": "English is a difficult language to learn, and many adults need many years to speak it fluently and confidently."}, {"key": "b", "text": "The Harbor Hotel is a large hotel near the airport with more than three hundred rooms and two restaurants."}, {"key": "c", "text": "Another hotel found that workers who received a uniform allowance also looked more professional at work."}, {"key": "d", "text": "This shows that language training improves customer service, so the classes pay for themselves with happier guests."}], "answer": "d"}, {"id": "q10", "type": "multiple_choice", "grading": "auto", "points": 1, "prompt": "Which piece of evidence is the most specific? (Fictional practice text.)\nClaim: Colleges should offer more online classes.", "options": [{"key": "a", "text": "Lots of students like online classes because they are easy and very convenient for them."}, {"key": "b", "text": "In a 2025 survey at Brightwater College, 63% of students said online classes helped them keep jobs."}, {"key": "c", "text": "Experts say that online learning is growing quickly and will be very important in the future."}], "answer": "b"}]}, {"id": "section_3", "title": "Section 3: Perfect and Perfect Continuous Tenses", "instructions": "Choose the correct verb form. The sentences are about fictional people.", "passage": null, "questions": [{"id": "q11", "type": "dropdown", "grading": "auto", "points": 1, "prompt": "By the time the meeting started, Mei {choice} the sales report.", "options": ["has finished", "had finished", "finishes", "had been finish"], "answer": "had finished"}, {"id": "q12", "type": "dropdown", "grading": "auto", "points": 1, "prompt": "Mei looks exhausted because she {choice} extra shifts all month.", "options": ["has been working", "had been working", "works", "is worked"], "answer": "has been working"}, {"id": "q13", "type": "dropdown", "grading": "auto", "points": 1, "prompt": "Mei {choice} her manager since her first day at the company.", "options": ["has known", "has been knowing", "knows", "had been knowing"], "answer": "has known"}, {"id": "q14", "type": "drag_reorder", "grading": "auto", "points": 2, "prompt": "Put the words in the correct order to make a sentence.", "words": ["since Monday", "been", "Mei", "for the exam", "studying", "has"], "expected": "Mei has been studying for the exam since Monday."}, {"id": "q15", "type": "multiple_choice", "grading": "auto", "points": 1, "prompt": "Read the sentence. Which action happened FIRST?\n\"When Mei got to the office, her coworkers had already started the meeting.\"", "options": [{"key": "a", "text": "Mei got to the office."}, {"key": "b", "text": "The coworkers started the meeting."}], "answer": "b"}]}]};
+const WHY = ["Statements 2 and 3 take a side ('should … because'). Statements 1 and 4 are facts nobody can argue with.", "'It' is not a topic. The reader doesn't know what students should do.", "Strongest (3) = topic + position + preview. Middle (2) = a position, but 'a lot of reasons' is vague. Weakest (1) = an announcement with no position.", "c = topic + position + preview. a = vague; b = announcement; d = factual.", "a and c have the full formula. b = factual; d = vague position with no real preview.", "Claim = the arguable point; Evidence = the survey; Explanation = 'This shows…' + why it matters.", "Sentence 2 is about the cafeteria, not breaks or safety.", "False. Lunch prices have nothing to do with walking to school (evidence-claim mismatch).", "d connects the evidence to the claim. a = general; b = background; c = off-topic.", "b names who, where, when, and how many.", "Finished before another past action (the meeting started) = past perfect.", "Activity continuing up to now + a present result (she looks exhausted) = present perfect continuous.", "'Know' is stative, so no continuous form. 'Since' + up to now = present perfect.", "Mei has been studying for the exam since Monday. (subject + has + been + -ing)", "The past perfect (had started) marks the earlier action."];
+
+const Q = []; QUIZ.sections.forEach((s, si) => s.questions.forEach(q => Q.push({ ...q, sec: s.title, si })));
+const TOTAL = Q.reduce((a, q) => a + q.points, 0);
+let ans = {}, cur = 0, name = "";
+const app = document.getElementById("app"), nav = document.getElementById("nav");
+const $ = (h) => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content.firstChild; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function promptHTML(q) {
+  if (q.type === "dropdown") return "";
+  const lines = q.prompt.split("\n");
+  return `<p class="prompt">${esc(lines[0])}</p>` + lines.slice(1).map(l => `<p class="ctx ${l.startsWith('"') ? "q" : ""}">${esc(l)}</p>`).join("");
+}
+
+/* ---------- start ---------- */
+function start() {
+  nav.classList.add("hidden");
+  app.innerHTML = `
+    <p class="eyebrow">Review Quiz 1</p>
+    <h1>Practice for the <em>Final Exam.</em></h1>
+    <p class="lead">${esc(QUIZ.exam_metadata.instructions)}</p>
+    <div class="facts">
+      <div class="fact"><b>${Q.length}</b><span>Questions</span></div>
+      <div class="fact"><b>${TOTAL}</b><span>Points</span></div>
+      <div class="fact"><b>~20</b><span>Minutes</span></div></div>
+    <ul class="rules">
+      <li>One question at a time. You can go back and change your answers.</li>
+      <li>No dictionary or translator. Do it like the real exam.</li>
+      <li>At the end, you will see every question: your answer, the correct answer, and why.</li></ul>
+    <label class="nm" for="nm">YOUR NAME</label>
+    <input type="text" id="nm" placeholder="First and last name" value="${esc(name)}" autocomplete="name">
+    <p style="margin-top:22px"><button class="btn" id="go">Start the quiz</button></p>`;
+  document.getElementById("go").onclick = () => { name = document.getElementById("nm").value.trim(); cur = 0; show(); };
+}
+
+/* ---------- question ---------- */
+function show() {
+  const q = Q[cur]; nav.classList.remove("hidden");
+  app.innerHTML = `<div class="progress"><i style="width:${(cur / Q.length) * 100}%"></i></div>
+    <div class="qhead"><p class="eyebrow">${esc(q.sec)}</p><span class="pts">${q.points} ${q.points === 1 ? "point" : "points"}</span></div>
+    <h2>Question ${cur + 1}</h2>${promptHTML(q)}<div id="area"></div><div class="warn" id="warn"></div>`;
+  render[q.type](q, document.getElementById("area"));
+  document.getElementById("count").textContent = `${cur + 1} / ${Q.length}`;
+  document.getElementById("back").disabled = cur === 0;
+  document.getElementById("next").textContent = cur === Q.length - 1 ? "Finish" : "Next";
+  window.scrollTo(0, 0);
+}
+
+function optButtons(q, area, multi) {
+  const box = $(`<div class="opts" role="${multi ? "group" : "radiogroup"}"></div>`);
+  if (multi) area.appendChild($(`<p class="hint">Choose ${q.correct_answers.length} answers.</p>`));
+  q.options.forEach(o => {
+    const b = $(`<button class="opt" role="${multi ? "checkbox" : "radio"}"><span class="k">${o.key}</span><span>${esc(o.text)}</span></button>`);
+    const sel = () => multi ? (ans[q.id] || []).includes(o.key) : ans[q.id] === o.key;
+    const paint = () => { b.classList.toggle("sel", sel()); b.setAttribute("aria-checked", sel()); };
+    b.onclick = () => {
+      if (multi) { const a = new Set(ans[q.id] || []); a.has(o.key) ? a.delete(o.key) : a.add(o.key); ans[q.id] = [...a].sort(); }
+      else ans[q.id] = o.key;
+      box.querySelectorAll(".opt").forEach(x => x._paint()); };
+    b._paint = paint; paint(); box.appendChild(b);
+  });
+  area.appendChild(box);
+}
+function segRows(q, area, items, choices) {
+  ans[q.id] = ans[q.id] || {};
+  items.forEach(([key, text, label]) => {
+    const row = $(`<div class="row"><p><b>${label}</b>&nbsp; ${esc(text)}</p><div class="seg"></div></div>`);
+    const seg = row.querySelector(".seg");
+    choices.forEach(([v, l]) => {
+      const b = $(`<button>${esc(l)}</button>`);
+      b.classList.toggle("sel", ans[q.id][key] === v);
+      b.onclick = () => { ans[q.id][key] = v; seg.querySelectorAll("button").forEach(x => x.classList.remove("sel")); b.classList.add("sel"); };
+      seg.appendChild(b);
+    });
+    area.appendChild(row);
+  });
+}
+const render = {
+  multiple_choice: (q, a) => optButtons(q, a, false),
+  multiple_select: (q, a) => optButtons(q, a, true),
+  true_false: (q, a) => optButtons({ ...q, options: [{ key: "T", text: "True" }, { key: "F", text: "False" }] }, a, false),
+  dropdown: (q, a) => {
+    const [pre, post] = q.prompt.split("{choice}");
+    a.innerHTML = `<p class="hint">Choose the correct verb form.</p><p class="sentence">${esc(pre)}<span class="blank" id="bl">${esc(ans[q.id] || "?")}</span>${esc(post)}</p>`;
+    const box = $(`<div class="chips"></div>`);
+    q.options.forEach(o => { const c = $(`<button class="chip">${esc(o)}</button>`);
+      if (ans[q.id] === o) c.style.background = "var(--amber-s)";
+      c.onclick = () => { ans[q.id] = o; render.dropdown(q, a); }; box.appendChild(c); });
+    a.appendChild(box);
+  },
+  matching: (q, a) => segRows(q, a, q.left_items.map(li => [li.id, li.text, li.id + "."]), q.right_items.map(r => [r.key, r.text.split(":")[0]])),
+  drag_categorize: (q, a) => segRows(q, a, q.items.map((it, i) => [it, it, (i + 1) + "."]), q.categories.map(c => [c.id, c.label])),
+  drag_reorder: (q, a) => {
+    const picked = ans[q.id] = ans[q.id] || [];
+    a.innerHTML = `<p class="hint">Tap the words in order. Tap a word in the box to remove it.</p>`;
+    const build = $(`<div class="build"></div>`), pool = $(`<div class="chips"></div>`);
+    picked.forEach((wi, pos) => { const c = $(`<button class="chip">${esc(q.words[wi])}</button>`);
+      c.onclick = () => { picked.splice(pos, 1); render.drag_reorder(q, a); }; build.appendChild(c); });
+    q.words.forEach((w, wi) => { const c = $(`<button class="chip ${picked.includes(wi) ? "used" : ""}">${esc(w)}</button>`);
+      c.onclick = () => { picked.push(wi); render.drag_reorder(q, a); }; pool.appendChild(c); });
+    a.append(build, pool);
+  },
+};
+
+/* ---------- scoring ---------- */
+const norm = s => s.toLowerCase().replace(/[.!?]+$/, "").replace(/\s+/g, " ").trim();
+function grade(q) {
+  const a = ans[q.id];
+  switch (q.type) {
+    case "multiple_choice": case "true_false": case "dropdown": return a === q.answer ? q.points : 0;
+    case "multiple_select": {
+      if (!a) return 0; const per = q.points / q.correct_answers.length;
+      const s = a.reduce((t, k) => t + (q.correct_answers.includes(k) ? per : -per), 0); return Math.max(0, s); }
+    case "matching": { const per = q.points / q.left_items.length; return q.left_items.reduce((t, li) => t + ((a || {})[li.id] === q.answers[li.id] ? per : 0), 0); }
+    case "drag_categorize": { const per = q.points / q.items.length; return q.items.reduce((t, it) => t + ((a || {})[it] === q.answers[it] ? per : 0), 0); }
+    case "drag_reorder": return a && norm(a.map(i => q.words[i]).join(" ")) === norm(q.expected) ? q.points : 0;
+  }
+}
+function answered(q) {
+  const a = ans[q.id];
+  if (a == null) return false;
+  if (q.type === "matching") return q.left_items.every(li => a[li.id]);
+  if (q.type === "drag_categorize") return q.items.every(it => a[it]);
+  if (Array.isArray(a)) return q.type === "drag_reorder" ? a.length === q.words.length : a.length > 0;
+  return true;
+}
+const optText = (q, k) => { if (q.type === "true_false") return k === "T" ? "True" : "False"; const o = q.options.find(o => o.key === k); return o ? `${k}) ${o.text}` : k; };
+function yourVsKey(q) {
+  const a = ans[q.id];
+  const none = `<em>No answer</em>`;
+  switch (q.type) {
+    case "multiple_choice": case "true_false": return [a ? esc(optText(q, a)) : none, esc(optText(q, q.answer))];
+    case "dropdown": return [a ? esc(a) : none, esc(q.answer)];
+    case "multiple_select": return [a && a.length ? a.map(k => esc(optText(q, k))).join("<br>") : none, q.correct_answers.map(k => esc(optText(q, k))).join("<br>")];
+    case "drag_reorder": return [a && a.length ? esc(a.map(i => q.words[i]).join(" ")) : none, esc(q.expected)];
+    case "matching": case "drag_categorize": {
+      const items = q.type === "matching" ? q.left_items.map(li => [li.id, li.id]) : q.items.map((it, i) => [it, String(i + 1)]);
+      const lab = q.type === "matching" ? Object.fromEntries(q.right_items.map(r => [r.key, r.text])) : Object.fromEntries(q.categories.map(c => [c.id, c.label]));
+      const mine = items.map(([k, n]) => { const v = (a || {})[k]; const ok = v === q.answers[k];
+        return `<span class="${ok ? "good" : "bad"}">${n} → ${v ? esc(lab[v]) : "—"} ${ok ? "✓" : "✗"}</span>`; }).join("<br>");
+      return [mine, items.map(([k, n]) => `${n} → ${esc(lab[q.answers[k]])}`).join("<br>")];
+    }
+  }
+}
+
+/* ---------- results ---------- */
+function results() {
+  nav.classList.add("hidden");
+  const scores = Q.map(grade), got = Math.round(scores.reduce((a, b) => a + b, 0) * 10) / 10;
+  const pct = Math.round(100 * got / TOTAL);
+  const secs = QUIZ.sections.map((s, si) => {
+    const qs = Q.map((q, i) => [q, i]).filter(([q]) => q.si === si);
+    return [s.title.replace(/^Section \d+: /, ""), Math.round(qs.reduce((a, [, i]) => a + scores[i], 0) * 10) / 10, qs.reduce((a, [q]) => a + q.points, 0)];
+  });
+  const msg = pct >= 85 ? "Excellent work. You are ready." : pct >= 70 ? "Good job. Review the questions you missed." : "Keep studying. Read each explanation carefully.";
+  app.innerHTML = `
+    <p class="eyebrow">Your results${name ? " · " + esc(name) : ""}</p>
+    <h1>${esc(msg.split(".")[0])}<em>.</em></h1>
+    <p class="lead">${esc(msg.split(". ").slice(1).join(". "))}</p>
+    <div class="score">
+      <div class="ring" style="background:conic-gradient(var(--gold) ${pct * 3.6}deg, var(--line) 0)"><div><b>${got}/${TOTAL}</b><span>${pct}%</span></div></div>
+      <div class="secs">${secs.map(([t, g, p]) => `<div class="sec"><span>${esc(t)}</span><b>${g} / ${p}</b></div>`).join("")}</div>
+    </div>
+    <p class="eyebrow" style="margin-top:26px">Question by question</p>
+    <div class="filter"><button class="btn ghost" data-f="all">All</button><button class="btn ghost" data-f="miss">Only mistakes</button></div>
+    <div id="list"></div>
+    <p style="margin-top:26px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="again">Try again</button></p>
+    <p class="foot">APPROACH INTERNATIONAL STUDENT CENTER · ACADEMIC WRITING · ADVANCED</p>`;
+  const list = document.getElementById("list");
+  Q.forEach((q, i) => {
+    const s = scores[i], cls = s >= q.points - 1e-9 ? "ok" : s > 0 ? "part" : "no";
+    const tag = cls === "ok" ? "Correct" : cls === "part" ? "Partly correct" : "Incorrect";
+    const [mine, key] = yourVsKey(q);
+    const pr = q.type === "dropdown" ? `<p class="prompt">${esc(q.prompt.replace("{choice}", "_____"))}</p>` : promptHTML(q);
+    const card = $(`<div class="res ${cls}">
+      <div class="qhead"><span class="tag">${tag}</span><span class="pts">Question ${i + 1} · ${Math.round(s * 10) / 10} / ${q.points}</span></div>
+      ${pr}
+      <dl class="ans"><dt>Your answer</dt><dd class="${cls === "ok" ? "good" : cls === "no" ? "bad" : ""}">${mine}</dd>
+      ${cls === "ok" ? "" : `<dt>Correct answer</dt><dd class="good">${key}</dd>`}</dl>
+      <div class="why">${esc(WHY[i])}</div></div>`);
+    card.dataset.cls = cls; list.appendChild(card);
+  });
+  document.querySelectorAll("[data-f]").forEach(b => b.onclick = () =>
+    list.querySelectorAll(".res").forEach(c => c.classList.toggle("hidden", b.dataset.f === "miss" && c.dataset.cls === "ok")));
+  document.getElementById("again").onclick = () => { ans = {}; start(); };
+  window.scrollTo(0, 0);
+}
+
+document.getElementById("back").onclick = () => { if (cur > 0) { cur--; show(); } };
+document.getElementById("next").onclick = () => {
+  if (cur < Q.length - 1) { cur++; show(); return; }
+  const missing = Q.map((q, i) => answered(q) ? null : i + 1).filter(Boolean);
+  const w = document.getElementById("warn");
+  if (missing.length && !w.classList.contains("show")) {
+    w.innerHTML = `You did not finish question${missing.length > 1 ? "s" : ""} ${missing.join(", ")}. Tap <b>Back</b> to answer, or tap <b>Finish</b> again to see your results.`;
+    w.classList.add("show"); return; }
+  results();
+};
+start();
+</script>
+</body>
+</html>
